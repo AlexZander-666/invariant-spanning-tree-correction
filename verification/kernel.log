@@ -1,0 +1,67 @@
+replaying Target
+kernel exit 0 Target
+replaying TargetSemantics
+kernel exit 0 TargetSemantics
+replaying Pair
+kernel exit 0 Pair
+replaying Twins
+kernel exit 0 Twins
+replaying Leaves
+kernel exit 0 Leaves
+replaying Transport
+kernel exit 0 Transport
+replaying Blocks
+kernel exit 0 Blocks
+replaying Spine
+kernel exit 0 Spine
+replaying Forest
+kernel exit 0 Forest
+replaying Upper
+kernel exit 0 Upper
+replaying Lower
+kernel exit 0 Lower
+replaying Compare
+kernel exit 0 Compare
+replaying Cut
+kernel exit 0 Cut
+replaying Bridge
+kernel exit 0 Bridge
+replaying Spectrum
+kernel exit 0 Spectrum
+replaying Complement
+kernel exit 0 Complement
+replaying ComplementBridge
+kernel exit 0 ComplementBridge
+replaying Build
+kernel exit 0 Build
+replaying Colour
+kernel exit 0 Colour
+replaying Orbit
+kernel exit 0 Orbit
+replaying Cayley
+kernel exit 0 Cayley
+replaying CauchyGram
+kernel exit 0 CauchyGram
+replaying SignedIncidence
+kernel exit 0 SignedIncidence
+replaying IncidenceMinors
+kernel exit 0 IncidenceMinors
+replaying MinorConnected
+kernel exit 0 MinorConnected
+replaying MatrixTree
+kernel exit 0 MatrixTree
+replaying Assembly
+kernel exit 0 Assembly
+replaying Encoding
+kernel exit 0 Encoding
+replaying PlaneRep
+kernel exit 0 PlaneRep
+replaying ComponentBound
+kernel exit 0 ComponentBound
+replaying SpectrumLower
+kernel exit 0 SpectrumLower
+replaying InvariantTrees
+kernel exit 0 InvariantTrees
+replaying Audit
+kernel exit 0 Audit
+verified modules 33

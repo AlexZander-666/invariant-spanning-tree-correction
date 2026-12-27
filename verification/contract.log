@@ -1,0 +1,25 @@
+'P30.explicit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P30.logarithmic_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P30.Eligible : {n : ℕ} → SimpleGraph (Fin n) → Prop :=
+fun {n} G => G.Connected ∧ ∃ p, P30.Preserves G p ∧ ∃ i, p i ≠ i
+def P30.FixedTree : {n : ℕ} → SimpleGraph (Fin n) → SimpleGraph (Fin n) → Prop :=
+fun {n} G T => T ≤ G ∧ T.IsTree ∧ ∀ (p : Equiv.Perm (Fin n)), P30.Preserves G p → P30.Preserves T p
+def P30.M : ℕ → ℕ :=
+fun n => (P30.domain n).sup P30.count
+def P30.count : {n : ℕ} → SimpleGraph (Fin n) → ℕ :=
+fun {n} G => Nat.card { T // P30.FixedTree G T }
+def P30.Preserves : {n : ℕ} → SimpleGraph (Fin n) → Equiv.Perm (Fin n) → Prop :=
+fun {n} G p => ∀ (i j : Fin n), G.Adj (p i) (p j) ↔ G.Adj i j
+def P30.Question : Prop :=
+∃ c C, 0 < c ∧ c ≤ C ∧ ∃ N₀, 3 ≤ N₀ ∧ ∀ (N : ℕ), N₀ ≤ N → c / Real.log ↑N ≤ P30.gap N ∧ P30.gap N ≤ C / Real.log ↑N
+def P30.Explicit : Prop :=
+∀ (N : ℕ), 512 ≤ N → Real.exp (-2) / (8 * Real.log ↑N) ≤ P30.gap N ∧ P30.gap N ≤ 14 / Real.log ↑N
+def P30.gap : ℕ → ℝ :=
+fun N => ↑(P30.M (N + 2)) / ↑N ^ (N - 1) - Real.exp (-2)
+def P30.domain : (n : ℕ) → Finset (SimpleGraph (Fin n)) :=
+fun n => Finset.filter P30.Eligible Finset.univ
+def P30.Semantics.invariantSpanning : {n : ℕ} → SimpleGraph (Fin n) → SimpleGraph (Fin n) → Prop :=
+fun {n} G T =>
+  T.edgeSet ⊆ G.edgeSet ∧ (T.Connected ∧ T.IsAcyclic) ∧ ∀ (γ : G ≃g G), Sym2.map ⇑γ '' T.edgeSet = T.edgeSet
+P30.Semantics.maximum_spec {n : ℕ} (hn : 5 ≤ n) :
+  IsGreatest {k | ∃ G, P30.Semantics.admissible G ∧ k = Nat.card { T // P30.Semantics.invariantSpanning G T }} (P30.M n)
