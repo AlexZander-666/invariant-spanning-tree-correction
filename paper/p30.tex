@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+\usepackage[margin=27mm,a4paper]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A positive logarithmic correction for the maximum number of invariant spanning trees},
+ pdfauthor={Bowen Zuo and Xiaojuan Luo}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\inv}{\widetilde\tau}
+\newtheorem{theorem}{Theorem}
+\pagestyle{myheadings}
+\markright{\small B. Zuo and X. Luo \qquad Invariant spanning trees \qquad Version 1}
+\title{A positive logarithmic correction for the maximum number of invariant spanning trees}
+\author{Bowen Zuo\thanks{East China University of Science and Technology.
+\texttt{blackwhitez246@gmail.com}} \and
+Xiaojuan Luo\thanks{East China University of Science and Technology.
+Corresponding author. \texttt{luoxj@ecust.edu.cn}}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $M(n)$ be the largest number of spanning trees fixed individually by all
+automorphisms of a connected simple graph on $n$ vertices with nontrivial
+automorphism group. With $N=n-2$, the known leading term is $e^{-2}N^{N-1}$.
+We prove that the normalized excess is positive and of order $1/\log N$.
+The upper bound counts small two-coloured tree components in a complement.
+For the lower bound we construct many distinct rigid trees of maximum degree
+three and enlarge one component to realize every sufficiently large order.
+\end{abstract}
+
+\section{Statement and background}
+For a finite simple undirected graph $G$, write $\tau(G)$ for its number of
+spanning trees. Write $\inv(G)$ for the number of those trees $T$ for which
+$\gamma E(T)=E(T)$ for every $\gamma\in\Aut(G)$. Edges of an individual tree
+may be permuted. Taking the maximum of $\inv(G)$ over the graphs in the abstract
+defines $M(n)$ for $n\ge5$. Indeed, we can label the vertices, and the complete
+graph is eligible.
+\begin{theorem}\label{thm}
+For every integer $N\ge512$, with natural logarithms,
+\[
+ \frac{e^{-2}}{8\log N}\ \le\
+ \frac{M(N+2)}{N^{N-1}}-e^{-2}\ \le\ \frac{14}{\log N}.
+\]
+\end{theorem}
+Ortiz-Aquino and Gabbard~\cite{og} asked whether every maximizer has just
+one nonidentity automorphism, a transposition. The public notes
+\cite{ct,me} treat the exception at five vertices and the reduction for
+$n\ge6$. Theorem C of~\cite{ct} gives the limit $e^{-2}$, using a fixed
+cutoff on the sizes of two-coloured trees for the upper bound. We let this
+cutoff grow, then realize a gain of the same order on the lower side.
+For prior work on asymmetric trees and their packing, see
+\cite{er,gs}. Here we need simultaneous control of the automorphism group
+after adjoining two vertices and of the spectral loss. We prove the required
+extremal reduction in the range of Theorem~\ref{thm}.
+
+\section{Counting and the upper bound for a transposition}
+For a graph $X$ of order $m\ge2$, denote the eigenvalues of its Laplacian
+$L_X$ on the orthogonal complement of the constant vector by
+$\mu_1,\ldots,\mu_{m-1}$, including multiplicities. Then
+\begin{equation}\label{mt}
+ m\tau(X)=\prod_{i=1}^{m-1}\mu_i .
+\end{equation}
+Indeed, orient the edges arbitrarily. The signed incidence matrix $B$
+satisfies $BB^{\mathsf T}=L_X$. Delete a row. By Cauchy--Binet the determinant
+of the resulting row Gram matrix is the sum of the squared minors indexed by
+$m-1$ edges. A cycle makes the columns dependent. An acyclic choice is a
+spanning tree, and expansion along a leaf other than the deleted vertex
+gives absolute determinant one by induction, starting with the empty minor.
+Thus each principal cofactor equals $\tau(X)$. Comparing coefficients of
+$z$ in $\det(zI+L_X)=z\prod_i(z+\mu_i)$ proves~\eqref{mt}, including the
+disconnected case. In particular $\tau(K_m)=m^{m-2}$.
+
+Put $n=N+2$. Suppose first that $\Aut(G)=\{1,(u\,v)\}$.
+Let $H=G-\{u,v\}$ and let $S$ consist of the common neighbours of $u,v$
+in $H$. Then
+\begin{equation}\label{leaves}
+ \inv(G)=|S|\tau(H).
+\end{equation}
+An invariant tree containing $uv$ would contain a triangle consisting of
+$uv$, an edge to $H$ and its image. Otherwise $u$ and $v$ have the same
+nonempty tree neighbourhood, and two common neighbours would form a
+four-cycle with them. Deleting the two leaves leaves a spanning tree of
+$H$. Conversely, any such tree and any one vertex of $S$ determine a unique
+extension by the two leaves.
+
+Let $F=\overline H$, on the $N$ old vertices only. On the complement of
+the constants let the eigenvalues of $L_F$ be $\lambda_i$. Since
+$L_H+L_F=NI-J$ for the all-ones matrix $J$, positive semidefiniteness and
+the trace give $0\le\lambda_i\le N$ and $\sum_i\lambda_i=2|E(F)|$.
+Equations~\eqref{mt} and~\eqref{leaves} give
+\begin{equation}\label{ratio}
+ R(G):=\frac{\inv(G)}{N^{N-1}}
+   =\frac{|S|}{N}\prod_{i=1}^{N-1}(1-\lambda_i/N).
+\end{equation}
+
+Colour the vertices of $F$ by membership in $S$. A colour-preserving
+automorphism extends by fixing $u,v$, so is trivial. In particular no two
+tree components are isomorphic as coloured graphs, since an isomorphism
+and its inverse would exchange them. Isolated vertices count as trees.
+For an $s$-vertex tree choose a root and orders on the children. Record
+the $2s-2$ down and up steps of a depth-first tour, together with $s$ colour
+bits in order of first visit. Every downward step creates a new child,
+so the data recover the ordered rooted tree. Forgetting the extra structure
+covers every class. Thus the number $C_t$ of nonempty two-coloured tree
+classes of order at most $t$ satisfies
+\[
+ C_t\le\sum_{s=1}^t2^{3s-2}=2(8^t-1)/7<8^t.
+\]
+Set $t=\lfloor(\log_2 N)/6\rfloor\ge1$. If $a$ counts the tree components
+of $F$, at most $N/(t+1)$ have more than $t$ vertices. Consequently
+\[
+ a\le C_t+N/(t+1)\le\sqrt N+6(\log 2)N/\log N .
+\]
+Every other connected component has at least as many edges as vertices,
+so $|E(F)|\ge N-a$. From~\eqref{ratio} and $1-x\le e^{-x}$,
+$R(G)\le\exp(-2|E(F)|/N)\le \exp(-2+2a/N)$.
+Since $a\le N$, the exponential has derivative at most one on the
+interval from $-2$ to $-2+2a/N$. As $\log x/\sqrt x$ has maximum $2/e$
+on $x>0$, we obtain
+\begin{equation}\label{upper}
+ R(G)-e^{-2}\le 2a/N\le (2+12\log 2)/\log N\le14/\log N .
+\end{equation}
+
+\section{A construction for every order}
+Take
+\[
+ k=\lfloor\log_2 N\rfloor,\qquad b=3k+7,\qquad
+ q=\lfloor N/b\rfloor,\qquad r=N-qb .
+\]
+Since $k\ge9$, doubling from $2^9\ge56\cdot9$ gives $2^k\ge56k$.
+Using $b\le4k$ and $\log 2\ge1/2$ yields
+\begin{equation}\label{params}
+ N\ge14b,\qquad 14\le q\le N/2<2^k,\qquad b\le8\log N .
+\end{equation}
+For $x\in\{0,1\}^k$ and an integer $d\ge0$, start from the path
+$0,\ldots,L$, where $L=2k+5+d$. Attach one new leaf at each of
+\[
+  2,\qquad 3+2i+x_i\quad(0\le i<k).
+\]
+The resulting tree has $b+d$ vertices and maximum degree three. These
+attachment sites are distinct and lie in $[2,L-3]$. A new leaf is at
+distance at most $L-1$ from any path vertex. Two new leaves have distance
+at most $2+(L-3)-2=L-3$. The original path is therefore the unique
+unoriented diameter. Of its two ends, only the left one has a branch two
+steps away along the path. This fixes the orientation under isomorphisms.
+The branch in each pair of positions $3+2i,4+2i$ recovers $x_i$.
+Every path vertex, and hence every leaf, is fixed under automorphisms.
+Thus each fixed $d$ gives $2^k$ pairwise nonisomorphic rigid trees.
+
+Use $q$ distinct codes, say the $k$-bit expansions of $0,\ldots,q-1$.
+Form $F$ by taking their disjoint union, using $d=0$ for the first $q-1$
+trees and $d=r$ for the last one. When $r=0$ the codes distinguish all
+components. For $r=1$ the last path gains one edge at its right end and
+its component alone has order $b+1$. For $2\le r<b$ the same extension
+gives unique order $b+r$. In all cases the branch marker survives.
+Hence $F$ is rigid, has no isolated vertices, has $(q-1)b+b+r=N$
+vertices and has $N-q$ edges.
+
+Let $H=\overline F$. Add adjacent vertices $u,v$, joining both to every
+vertex of $H$. This gives a connected simple graph $G$ admitting the
+transposition $(u\,v)$. The two new vertices have degree $N+1$. Each old
+vertex has degree at most $N$ because it has a neighbour in $F$. Therefore
+every automorphism preserves the new pair setwise. Its restriction to the
+old vertices preserves $F$ and is the identity. This proves
+$\Aut(G)=\{1,(u\,v)\}$ and $|S|=N$. Also $H$ is connected since there are
+at least two blocks and all edges across different blocks are present.
+
+For this same $F$, every real vector $z$ satisfies
+\[
+ z^{\mathsf T}L_Fz=\sum_{\{i,j\}\in E(F)}(z_i-z_j)^2
+ \le2\sum_i\deg_F(i)z_i^2\le6\|z\|^2.
+\]
+Thus $\lambda_i\le6$ and $\sum_i\lambda_i^2\le6\sum_i\lambda_i=12(N-q)$.
+On $[0,1/2]$, $\log(1-x)+x+x^2$ vanishes at zero and has derivative
+$x(1-2x)/(1-x)\ge0$. Apply this to $x=\lambda_i/N$ in~\eqref{ratio}:
+\[
+\begin{aligned}
+ \log R(G)&\ge-2(N-q)/N-\sum_i\lambda_i^2/N^2\\
+ &\ge-2+2q/N-12/N\\
+ &\ge-2+2/b-14/N\ge-2+1/b\ge-2+1/(8\log N).
+\end{aligned}
+\]
+Here we used $q\ge N/b-1$ and~\eqref{params}. Since $e^y\ge1+y$, this
+proves the desired lower bound.
+
+\section{Why a maximizer moves just two vertices}
+We include the orbit count used in~\cite{me}. Let $f$ be the number of
+vertices fixed by the entire group, and let $h$ count all remaining
+orbits. Nontriviality gives $f\le n-2$. Assume $f\le n-3$, so
+$m=n-f\ge3$ and $h\le\lfloor m/2\rfloor$.
+
+If $f\ge1$, root each invariant tree at a predetermined fixed vertex.
+The path between any two fixed vertices is pointwise fixed by uniqueness
+and distance from the first endpoint. Hence the fixed vertices induce
+a tree. Once that tree is given, record the parent of one predetermined
+representative of each other orbit. Equivariance determines every other
+parent. Inconsistent records only enlarge the upper bound. For $f\ge2$
+equation~\eqref{mt} on the complete graph gives
+\[
+ \inv(G)\le f^{f-2}n^h\le n^{n-4},
+\]
+since $m-\lfloor m/2\rfloor\ge2$. For $f=1$ the fixed tree is unique
+and $h\le\lfloor(n-1)/2\rfloor\le n-4$.
+
+If $f=0$, simultaneously remove all leaves of an invariant tree until
+only a vertex or an edge remains. At each step with at least three
+vertices there is a nonleaf, and paths between nonleaves survive. The
+remaining subtree is nonempty, connected and invariant. A final vertex
+would be fixed. The endpoints of the final edge must therefore form one
+two-element orbit. There are at most $h$ choices for it. For each other
+orbit record the neighbour towards this edge of one representative.
+Each vertex off the edge has a unique such neighbour, and equivariance
+again reconstructs the tree. Consequently
+$\inv(G)\le h n^{h-1}\le n^h\le n^{n-4}$, since $n\ge8$.
+
+Combining these cases gives
+\[
+ R(G)\le\frac{(N+2)^{N-2}}{N^{N-1}}
+       =\frac{(1+2/N)^{N-2}}{N}\le\frac{e^2}{N}<e^{-2}
+\]
+because $512>e^4$. The construction in Section 3 beats this bound.
+Thus a maximizer has $f=n-2$. Its group acts faithfully and nontrivially
+on the two remaining vertices, so it consists of the identity and their
+transposition. Now~\eqref{upper} proves the upper bound of
+Theorem~\ref{thm}.\hfill$\square$
+
+\paragraph{Contributions.}
+Bowen Zuo provided the ideas, decisions and methods and coordinated the
+research. Xiaojuan Luo supervised the research direction. AI assisted
+with writing code and related tasks.
+
+\begin{thebibliography}{9}
+\bibitem{og} A. Ortiz-Aquino and M. Gabbard,
+\emph{Counting invariant spanning trees of symmetric graphs},
+\href{https://arxiv.org/abs/2612.31667v1}{arXiv:2612.31667v1} (2026),
+Definition 3.1 and Conjecture 1.
+\bibitem{ct} ctnyanya,
+\href{https://github.com/ctnyanya/invariant-spanning-trees/blob/7d5a499beead703078adf5adbe358d3055dc36a8/PROOF.md}
+{\emph{The maximum number of invariant spanning trees: the conjecture fails for $n=5$ and holds for $n\ge6$}},
+GitHub, commit \texttt{7d5a499}, 22 December 2026, Theorems A--C and Section 7.
+\bibitem{me} Matthew-Eucaristo,
+\href{https://github.com/Matthew-Eucaristo/math-problems/blob/6b79bfcdd5203c3daaf3751934c1be9c795d407b/problems/invariant-tree-maximizers/README.md}
+{\emph{A five-vertex exception for invariant spanning trees}},
+GitHub, snapshot \texttt{6b79bfc}, 27 December 2026.
+\bibitem{er} P. Erd\H os and A. R\'enyi,
+\href{https://users.renyi.hu/~p_erdos/1963-04.pdf}{\emph{Asymmetric graphs}}
+(1963), Section 5, Theorem 4.
+\bibitem{gs} A. Gorzkowska and M. H. Shekarriz,
+\emph{The cost of edge-distinguishing of the Cartesian product of connected graphs},
+\href{https://arxiv.org/abs/1910.12101}{arXiv:1910.12101}, Section 3.
+\end{thebibliography}
+\end{document}
