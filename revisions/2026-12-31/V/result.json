@@ -1,0 +1,39 @@
+{
+  "baseline_sha256": "0758591bbc78339dfbf88c883c2c22b37e8361946381a9999fe1ad81c7ec87a6",
+  "binaries": {
+    "lake": "8229bc302b0b7d0e7679e28cc2b830c5aec995ffe5714833503360252f1490ba",
+    "lean": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085",
+    "leanchecker": "ff0394605f58d1a1625c786083eb03c7cf7e7401b7c1b557e6724cc15543826e"
+  },
+  "comparison_sha256": "38797094ac6e0f5dc7b5d58c60580799d9b34b28f6c5fb14c35ff33dcf21103e",
+  "dependencies": {
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+  },
+  "emptyCache": true,
+  "emptyLakeRoot": true,
+  "endUTC": "2026-12-31T02:31:30.875417+00:00",
+  "entries_sha256": "a3618e383b7dbaa08e107bbdc04d6608edab658816493a38f34137726ee7f465",
+  "input_manifest": "ee6555e6d1451acd1bc049b1fb38d7f2a8206f6f0adb2bb75bce2f19207c4a27",
+  "kit_sha256": "a060e2edae3ee9a5c79c3012aafed62e9dd3115f5bcc577cc11aa08ba954aa38",
+  "lake": "Lake version 5.0.0-src+819816b (Lean version 4.33.1)",
+  "local_run_manifest_sha256": "c99c123e6d6792771d0876561aebee0eb8bbb0fe1738c008fca49a4fdd503e10",
+  "paper_sha256": "aba0accba5309a08a80d0870b2748a49abc841864aa2dcc6ebd98204e6e9966f",
+  "paper_tex_sha256": "9c3b748ccf07a9970407841e45016522ad58d734377f84b45901b5819730430c",
+  "peakChildKiB": 3048412,
+  "source": "0311db560c125442713aab3026002daebf6cdb11",
+  "source_tree": "fb88d645d0f318b4eeb9b334b2d8b52a44a3a28a",
+  "startUTC": "2026-12-31T02:25:38.196082+00:00",
+  "status": "PASS",
+  "systemSeconds": 197.772246,
+  "toolchain": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "userSeconds": 151.060405,
+  "wallSeconds": 352.75
+}
