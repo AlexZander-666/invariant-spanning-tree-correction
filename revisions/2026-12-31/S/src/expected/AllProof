@@ -1,0 +1,75 @@
+P30.G29.prescribed_lower (N : ℕ) (hn : 512 ≤ N) :
+  have b := 3 * Nat.log 2 N + 7;
+  have q := N / b;
+  ∃ G u v e,
+    u ≠ v ∧
+      P30.Eligible G ∧
+        (∀ (x : Fin (N + 2)), P30.Universal G x ↔ x = u ∨ x = v) ∧
+          (∀ (p : Equiv.Perm (Fin (N + 2))), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v) ∧
+            Nat.card (P30.Shared G u v) = N ∧
+              Nonempty (P30.G29.prescribed ⋯ ≃g P30.missingOld G e) ∧
+                P30.Forest.Good (P30.missingOld G e) N q ∧
+                  P30.G29.Certified (P30.missingOld G e) q (P30.ratio G) ∧
+                    0 < P30.ratio G ∧
+                      (2 * ↑q - 12) / ↑N ≤ Real.log (P30.ratio G) + 2 ∧
+                        2 / ↑b - 14 / ↑N ≤ (2 * ↑q - 12) / ↑N ∧
+                          1 / ↑b ≤ 2 / ↑b - 14 / ↑N ∧
+                            1 / (8 * Real.log ↑N) ≤ 1 / ↑b ∧
+                              Real.exp (-2) / (8 * Real.log ↑N) ≤ P30.ratio G - Real.exp (-2) ∧
+                                P30.ratio G - Real.exp (-2) ≤ P30.gap N
+P30.G29.gain {N : ℕ} {G : SimpleGraph (Fin (N + 2))} {u v : Fin (N + 2)} (hn : 512 ≤ N) (h : u ≠ v)
+  (hg : ∀ (p : Equiv.Perm (Fin (N + 2))), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v)
+  (e : Fin N ≃ ↑(P30.oldSet u v)) (hs : Nat.card (P30.Shared G u v) = N) (ht : (P30.missingOld G e).IsAcyclic)
+  (hd : (P30.missingOld G e).maxDegree ≤ 3) :
+  have q := ↑(Nat.card (P30.missingOld G e).ConnectedComponent);
+  have err := -2 + 2 * q / ↑N - Real.log (P30.ratio G);
+  0 < P30.ratio G ∧ 0 ≤ err ∧ err ≤ 12 * (↑N - q) / ↑N ^ 2 ∧ err ≤ 12 / ↑N
+P30.G29Q.costCheck {N : ℕ} {G : SimpleGraph (Fin (N + 2))} {u v : Fin (N + 2)} (hn : 512 ≤ N) (h : u ≠ v)
+  (hg : ∀ (p : Equiv.Perm (Fin (N + 2))), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v)
+  (e : Fin N ≃ ↑(P30.oldSet u v)) :
+  have F := P30.missingOld G e;
+  P30.ratio G - Real.exp (-2) ≤ 2 * ↑(Nat.card (P30.Coloured.Trees F)) / ↑N ∧
+    (Nat.card (P30.Shared G u v) = N →
+      F.maxDegree ≤ 3 →
+        (∀ (C : F.ConnectedComponent), C.toSimpleGraph.IsTree) →
+          0 < P30.ratio G ∧
+            0 ≤ -2 + 2 * ↑(Nat.card F.ConnectedComponent) / ↑N - Real.log (P30.ratio G) ∧
+              -2 + 2 * ↑(Nat.card F.ConnectedComponent) / ↑N - Real.log (P30.ratio G) ≤ 12 / ↑N)
+P30.G29Types.manuscript {N : ℕ} {G : SimpleGraph (Fin (N + 2))} {u v : Fin (N + 2)} (hn : 512 ≤ N)
+  (hg : ∀ (p : Equiv.Perm (Fin (N + 2))), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v)
+  (e : Fin N ≃ ↑(P30.oldSet u v)) :
+  have t := P30.upperCut N;
+  have a := Nat.card (P30.Coloured.Trees (P30.missingOld G e));
+  ↑a ≤ ↑(P30.G29Types.C t) + ↑N / (↑t + 1) ∧
+    ↑(P30.G29Types.C t) + ↑N / (↑t + 1) ≤ √↑N + 6 * Real.log 2 * ↑N / Real.log ↑N
+G29Restriction.common_basis {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) :
+  ∃ b μ,
+    (∀ (i : Fin (N - 1)),
+        (G29Restriction.restricted G) (b i) = μ i • b i ∧ (G29Restriction.restricted Gᶜ) (b i) = (↑N - μ i) • b i) ∧
+      (LinearMap.charpoly (G29Restriction.restricted G)).roots = Multiset.map μ Finset.univ.val ∧
+        (LinearMap.charpoly (G29Restriction.restricted Gᶜ)).roots = Multiset.map (fun i => ↑N - μ i) Finset.univ.val ∧
+          Multiset.map (P30.lapEigen G) Finset.univ.val = 0 ::ₘ Multiset.map μ Finset.univ.val ∧
+            (∀ (i : Fin (N - 1)), 0 ≤ μ i ∧ μ i ≤ ↑N) ∧
+              ∑ i, μ i = 2 * ↑G.edgeFinset.card ∧
+                (∀ (f : ℝ → ℝ), ∏ i, f (P30.lapEigen G i) = f 0 * ∏ i, f (μ i)) ∧
+                  ∏ i, (↑N - μ i) = ↑N * ↑(Nat.card { T // T ≤ Gᶜ ∧ T.IsTree })
+G29Coefficient.order_mul_eq_product {s : ℕ} {G : SimpleGraph (Fin s)} [DecidableRel G.Adj] {μ : Fin (s - 1) → ℝ}
+  (hs : 2 ≤ s) (h : G29Coefficient.Reduced G μ) : ↑s * ↑(G29Coefficient.tau G) = ∏ i, μ i
+G29Incidence.directed_gram {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (o : ↥G.edgeFinset → Fin N × Fin N)
+  (ho : ∀ (e : ↥G.edgeFinset), s((o e).1, (o e).2) = ↑e) :
+  have B := Matrix.of fun i e => (if i = (o e).1 then 1 else 0) - if i = (o e).2 then 1 else 0;
+  (∃ σ, B = G29Incidence.full G σ) ∧ B * B.transpose = SimpleGraph.lapMatrix ℝ G
+G29Limits.normalized_tendsto :
+  Filter.Tendsto (fun N => ↑(P30.M (N + 2)) / ↑N ^ (N - 1)) Filter.atTop (nhds (Real.exp (-2)))
+P30.G29Trim.appendix {n : ℕ} (G : SimpleGraph (Fin n)) (hn : 514 ≤ n) (hf : Nat.card (P30.Orbit.F G) = 0) :
+  (∀ (T : SimpleGraph (Fin n)) (h : P30.FixedTree G T),
+      ∃ k,
+        P30.G29Trim.Trace ↥(P30.Orbit.aut G) ⋯ k ∧
+          ∃ q s,
+            T.Adj (Quotient.out ↑q) s ∧
+              P30.G29Trim.stage T k = {Quotient.out ↑q, s} ∧
+                MulAction.orbit (↥(P30.Orbit.aut G)) (Quotient.out ↑q) = P30.G29Trim.stage T k ∧
+                  (P30.G29Trim.stage T k).ncard = 2 ∧ P30.Orbit.Central T q) ∧
+    P30.count G ≤ Nat.card (P30.Orbit.H G) * n ^ (Nat.card (P30.Orbit.H G) - 1) ∧
+      Nat.card (P30.Orbit.H G) * n ^ (Nat.card (P30.Orbit.H G) - 1) ≤ n ^ Nat.card (P30.Orbit.H G) ∧
+        n ^ Nat.card (P30.Orbit.H G) ≤ n ^ (n - 4)

@@ -1,0 +1,129 @@
+G29Restriction.E (N : ℕ) : Type
+'G29Restriction.E' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.ones (N : ℕ) : G29Restriction.E N
+'G29Restriction.ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.W (N : ℕ) : Submodule ℝ (G29Restriction.E N)
+'G29Restriction.W' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.mem_W {N : ℕ} (x : G29Restriction.E N) : x ∈ G29Restriction.W N ↔ ∑ i, x.ofLp i = 0
+'G29Restriction.mem_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.dim_W {N : ℕ} (hn : 0 < N) : Module.finrank ℝ ↥(G29Restriction.W N) = N - 1
+'G29Restriction.dim_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.lap {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] :
+  EuclideanSpace ℝ (Fin N) →ₗ[ℝ] EuclideanSpace ℝ (Fin N)
+'G29Restriction.lap' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.range_W {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (x : G29Restriction.E N) :
+  (G29Restriction.lap G) x ∈ G29Restriction.W N
+'G29Restriction.range_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.restricted {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] : Module.End ℝ ↥(G29Restriction.W N)
+'G29Restriction.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.symmetric {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] :
+  LinearMap.IsSymmetric (G29Restriction.restricted G)
+'G29Restriction.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.split_charpoly {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) :
+  (SimpleGraph.lapMatrix ℝ G).charpoly = Polynomial.X * LinearMap.charpoly (G29Restriction.restricted G)
+'G29Restriction.split_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.values {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) : Fin (N - 1) → ℝ
+'G29Restriction.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.basis {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) :
+  OrthonormalBasis (Fin (N - 1)) ℝ ↥(G29Restriction.W N)
+'G29Restriction.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.diagonal {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) (i : Fin (N - 1)) :
+  (G29Restriction.restricted G) ((G29Restriction.basis G hn) i) =
+    G29Restriction.values G hn i • (G29Restriction.basis G hn) i
+'G29Restriction.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.roots {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) :
+  (LinearMap.charpoly (G29Restriction.restricted G)).roots = Multiset.map (G29Restriction.values G hn) Finset.univ.val
+'G29Restriction.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.delete_one {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) :
+  Multiset.map (P30.lapEigen G) Finset.univ.val = 0 ::ₘ Multiset.map (G29Restriction.values G hn) Finset.univ.val
+'G29Restriction.delete_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.reduced_unique {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) (μ : Fin (N - 1) → ℝ)
+  (hp : ∀ (f : ℝ → ℝ), ∏ i, f (P30.lapEigen G i) = f 0 * ∏ i, f (μ i)) :
+  Multiset.map μ Finset.univ.val = Multiset.map (G29Restriction.values G hn) Finset.univ.val
+'G29Restriction.reduced_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.complement_action {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (x : ↥(G29Restriction.W N)) :
+  (G29Restriction.restricted Gᶜ) x = ↑N • x - (G29Restriction.restricted G) x
+'G29Restriction.complement_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.complement_diagonal {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N)
+  (i : Fin (N - 1)) :
+  (G29Restriction.restricted Gᶜ) ((G29Restriction.basis G hn) i) =
+    (↑N - G29Restriction.values G hn i) • (G29Restriction.basis G hn) i
+'G29Restriction.complement_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.complement_multiset {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) :
+  Multiset.map (G29Restriction.values Gᶜ hn) Finset.univ.val =
+    Multiset.map (fun i => ↑N - G29Restriction.values G hn i) Finset.univ.val
+'G29Restriction.complement_multiset' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.appears {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) (i : Fin (N - 1)) :
+  ∃ j, P30.lapEigen G j = G29Restriction.values G hn i
+'G29Restriction.appears' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.product_test {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) (f : ℝ → ℝ) :
+  ∏ i, f (P30.lapEigen G i) = f 0 * ∏ i, f (G29Restriction.values G hn i)
+'G29Restriction.product_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.bounds_trace {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) :
+  (∀ (i : Fin (N - 1)), 0 ≤ G29Restriction.values G hn i ∧ G29Restriction.values G hn i ≤ ↑N) ∧
+    (G.maxDegree ≤ 3 → ∀ (i : Fin (N - 1)), G29Restriction.values G hn i ≤ 6) ∧
+      ∑ i, G29Restriction.values G hn i = 2 * ↑G.edgeFinset.card
+'G29Restriction.bounds_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.full_zeros {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] :
+  Multiset.count 0 (Multiset.map (P30.lapEigen G) Finset.univ.val) = Fintype.card G.ConnectedComponent
+'G29Restriction.full_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.remaining_zeros {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) :
+  Multiset.count 0 (Multiset.map (G29Restriction.values G hn) Finset.univ.val) + 1 = Fintype.card G.ConnectedComponent
+'G29Restriction.remaining_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.shift_tree {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) :
+  ∏ i, (↑N - G29Restriction.values G hn i) = ↑N * ↑(Nat.card { T // T ≤ Gᶜ ∧ T.IsTree })
+'G29Restriction.shift_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.tree_product {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) :
+  ∏ i, G29Restriction.values G hn i = ↑N * ↑(Nat.card { T // T ≤ G ∧ T.IsTree })
+'G29Restriction.tree_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.shifted_zeros {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) :
+  Multiset.count 0 (Multiset.map (fun i => ↑N - G29Restriction.values G hn i) Finset.univ.val) + 1 =
+    Fintype.card Gᶜ.ConnectedComponent
+'G29Restriction.shifted_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.disconnected {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) (hd : ¬Gᶜ.Connected) :
+  (∃ i, ↑N - G29Restriction.values G hn i = 0) ∧ Nat.card { T // T ≤ Gᶜ ∧ T.IsTree } = 0
+'G29Restriction.disconnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.empty_values {N : ℕ} (hn : 0 < N) (i : Fin (N - 1)) : G29Restriction.values ⊥ hn i = 0
+'G29Restriction.empty_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.complete_values {N : ℕ} (hn : 0 < N) (i : Fin (N - 1)) : G29Restriction.values ⊤ hn i = ↑N
+'G29Restriction.complete_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.two_vertex_control :
+  let K := ⊤;
+  let O := ⊥;
+  Multiset.map (P30.lapEigen K) Finset.univ.val = {0, 2} ∧
+    Multiset.map (P30.lapEigen O) Finset.univ.val = {0, 0} ∧
+      Multiset.map (G29Restriction.values K ⋯) Finset.univ.val = {2} ∧
+        Multiset.map (G29Restriction.values O ⋯) Finset.univ.val = {0} ∧
+          Multiset.map (G29Restriction.values O ⋯) Finset.univ.val ≠ 0 ∧
+            Multiset.map (fun i => 2 - P30.lapEigen K i) Finset.univ.val ≠ Multiset.map (P30.lapEigen O) Finset.univ.val
+'G29Restriction.two_vertex_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Restriction.common_basis {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hn : 0 < N) :
+  ∃ b μ,
+    (∀ (i : Fin (N - 1)),
+        (G29Restriction.restricted G) (b i) = μ i • b i ∧ (G29Restriction.restricted Gᶜ) (b i) = (↑N - μ i) • b i) ∧
+      (LinearMap.charpoly (G29Restriction.restricted G)).roots = Multiset.map μ Finset.univ.val ∧
+        (LinearMap.charpoly (G29Restriction.restricted Gᶜ)).roots = Multiset.map (fun i => ↑N - μ i) Finset.univ.val ∧
+          Multiset.map (P30.lapEigen G) Finset.univ.val = 0 ::ₘ Multiset.map μ Finset.univ.val ∧
+            (∀ (i : Fin (N - 1)), 0 ≤ μ i ∧ μ i ≤ ↑N) ∧
+              ∑ i, μ i = 2 * ↑G.edgeFinset.card ∧
+                (∀ (f : ℝ → ℝ), ∏ i, f (P30.lapEigen G i) = f 0 * ∏ i, f (μ i)) ∧
+                  ∏ i, (↑N - μ i) = ↑N * ↑(Nat.card { T // T ≤ Gᶜ ∧ T.IsTree })
+'G29Restriction.common_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lapEigen {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (i : Fin N) : ℝ
+'P30.lapEigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.exists_reduced_lapEigen {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hN : 0 < N) :
+  ∃ μ,
+    (∀ (i : Fin (N - 1)), 0 ≤ μ i) ∧
+      (G.maxDegree ≤ 3 → ∀ (i : Fin (N - 1)), μ i ≤ 6) ∧
+        ∑ i, μ i = 2 * ↑G.edgeFinset.card ∧ ∀ (f : ℝ → ℝ), ∏ i, f (P30.lapEigen G i) = f 0 * ∏ i, f (μ i)
+'P30.exists_reduced_lapEigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lap_compl_shift {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] :
+  (Matrix.scalar (Fin N)) ↑N - SimpleGraph.lapMatrix ℝ G = SimpleGraph.lapMatrix ℝ Gᶜ + Matrix.of fun x x_1 => 1
+'P30.lap_compl_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lap_shift_eq_compl_minor {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (r : Fin N) :
+  ((Matrix.scalar (Fin N)) ↑N - SimpleGraph.lapMatrix ℝ G).det =
+    ↑N ^ 2 * ((SimpleGraph.lapMatrix ℝ Gᶜ).submatrix (fun i => ↑i) fun i => ↑i).det
+'P30.lap_shift_eq_compl_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lapMinor_eq_card_trees {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (r : Fin N) :
+  P30.lapMinor G r = ↑(Nat.card { T // T ≤ G ∧ T.IsTree })
+'P30.lapMinor_eq_card_trees' depends on axioms: [propext, Classical.choice, Quot.sound]

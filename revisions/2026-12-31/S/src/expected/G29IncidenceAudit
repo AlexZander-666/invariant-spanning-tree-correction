@@ -1,0 +1,173 @@
+G29Incidence.Flip (N : ℕ) : Type
+'G29Incidence.Flip' does not depend on any axioms
+G29Incidence.entry {N : ℕ} (σ : G29Incidence.Flip N) (i : Fin N) (e : Sym2 (Fin N)) : ℝ
+'G29Incidence.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.reference {N : ℕ} (i : Fin N) (e : Sym2 (Fin N)) :
+  G29Incidence.entry (fun x => false) i e = P30.signedInc i e
+'G29Incidence.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.reverse {N : ℕ} (σ : G29Incidence.Flip N) (i : Fin N) (e : Sym2 (Fin N)) :
+  G29Incidence.entry (fun a => !σ a) i e = -G29Incidence.entry σ i e
+'G29Incidence.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.realize {N : ℕ} (o : Sym2 (Fin N) → Fin N × Fin N) (ho : ∀ (e : Sym2 (Fin N)), s((o e).1, (o e).2) = e) :
+  ∃ σ,
+    ∀ (i : Fin N) (e : Sym2 (Fin N)),
+      G29Incidence.entry σ i e = (if i = (o e).1 then 1 else 0) - if i = (o e).2 then 1 else 0
+'G29Incidence.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.stepSign {N : ℕ} (σ : G29Incidence.Flip N) (a b : Fin N) :
+  ∃ t, |t| = 1 ∧ ∀ (i : Fin N), t * G29Incidence.entry σ i s(a, b) = (if i = a then 1 else 0) - if i = b then 1 else 0
+'G29Incidence.stepSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.product {N : ℕ} (σ : G29Incidence.Flip N) (i j : Fin N) (e : Sym2 (Fin N)) :
+  G29Incidence.entry σ i e * G29Incidence.entry σ j e = P30.signedInc i e * P30.signedInc j e
+'G29Incidence.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.rooted {N : ℕ} (σ : G29Incidence.Flip N) (r : Fin N) : Matrix { i // i ≠ r } (Sym2 (Fin N)) ℝ
+'G29Incidence.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.rooted_reference {N : ℕ} (r : Fin N) : G29Incidence.rooted (fun x => false) r = P30.rootedInc r
+'G29Incidence.rooted_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.rooted_flip {N : ℕ} (σ : G29Incidence.Flip N) (r : Fin N) (S : Finset (Sym2 (Fin N))) :
+  P30.colGram (G29Incidence.rooted σ r) S = P30.colGram (P30.rootedInc r) S
+'G29Incidence.rooted_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.full {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (σ : G29Incidence.Flip N) :
+  Matrix (Fin N) ↥G.edgeFinset ℝ
+'G29Incidence.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.full_gram {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (σ : G29Incidence.Flip N) :
+  G29Incidence.full G σ * (G29Incidence.full G σ).transpose = SimpleGraph.lapMatrix ℝ G
+'G29Incidence.full_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.full_flip {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (σ τ : G29Incidence.Flip N) :
+  G29Incidence.full G σ * (G29Incidence.full G σ).transpose = G29Incidence.full G τ * (G29Incidence.full G τ).transpose
+'G29Incidence.full_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.oriented_cofactor {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (σ : G29Incidence.Flip N)
+  (r : Fin N) : (P30.colGram (G29Incidence.rooted σ r) G.edgeFinset).det = ↑(Nat.card { T // T ≤ G ∧ T.IsTree })
+'G29Incidence.oriented_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.trail_boundary {N : ℕ} {G : SimpleGraph (Fin N)} (σ : G29Incidence.Flip N) (S : Finset (Sym2 (Fin N)))
+  {a b : Fin N} (p : G.Walk a b) (hp : p.IsTrail) (hs : ∀ e ∈ p.edges, e ∈ S) :
+  ∃ c,
+    (∀ e ∈ p.edges, |c e| = 1) ∧
+      (∀ e ∉ p.edges, c e = 0) ∧
+        ∀ (i : Fin N), ∑ e ∈ S, G29Incidence.entry σ i e * c e = (if i = a then 1 else 0) - if i = b then 1 else 0
+'G29Incidence.trail_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.cycle_dependence {N : ℕ} {G : SimpleGraph (Fin N)} (σ : G29Incidence.Flip N) (S : Finset (Sym2 (Fin N)))
+  {a : Fin N} (p : G.Walk a a) (hp : p.IsCycle) (hs : ∀ e ∈ p.edges, e ∈ S) :
+  ∃ c,
+    c ≠ 0 ∧
+      (∀ (e : ↥S), |c e| = if ↑e ∈ p.edges then 1 else 0) ∧
+        (∀ (i : Fin N), ∑ e, G29Incidence.entry σ i ↑e * c e = 0) ∧
+          ∀ (r : Fin N) (i : { i // i ≠ r }), ∑ e, G29Incidence.rooted σ r i ↑e * c e = 0
+'G29Incidence.cycle_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.cycle_minor_zero {N : ℕ} {G : SimpleGraph (Fin N)} (σ : G29Incidence.Flip N) (S : Finset (Sym2 (Fin N)))
+  {a : Fin N} (p : G.Walk a a) (hp : p.IsCycle) (hs : ∀ e ∈ p.edges, e ∈ S) (r : Fin N) (f : { i // i ≠ r } ≃ ↥S) :
+  ((G29Incidence.rooted σ r).submatrix id fun j => ↑(f j)).det = 0
+'G29Incidence.cycle_minor_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.cycle_graph {N : ℕ} {G : SimpleGraph (Fin N)} (σ : G29Incidence.Flip N) [DecidableRel G.Adj] {a : Fin N}
+  (p : G.Walk a a) (hp : p.IsCycle) : ∃ c, c ≠ 0 ∧ (G29Incidence.full G σ).mulVec c = 0
+'G29Incidence.cycle_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.Layout {N k : ℕ} {V : Type} (G : SimpleGraph V) (r : V) (f : V → Fin N) (u : Fin k → Fin N)
+  (e : Fin k → Sym2 (Fin N)) : Prop
+'G29Incidence.Layout' does not depend on any axioms
+G29Incidence.Layout.lab {N k : ℕ} {V : Type} {G : SimpleGraph V} {r : V} {f : V → Fin N} {u : Fin k → Fin N}
+  {e : Fin k → Sym2 (Fin N)} (self : G29Incidence.Layout G r f u e) : Function.Injective f
+'G29Incidence.Layout.lab' does not depend on any axioms
+G29Incidence.Layout.row {N k : ℕ} {V : Type} {G : SimpleGraph V} {r : V} {f : V → Fin N} {u : Fin k → Fin N}
+  {e : Fin k → Sym2 (Fin N)} (self : G29Incidence.Layout G r f u e) : Function.Injective u
+'G29Incidence.Layout.row' does not depend on any axioms
+G29Incidence.Layout.col {N k : ℕ} {V : Type} {G : SimpleGraph V} {r : V} {f : V → Fin N} {u : Fin k → Fin N}
+  {e : Fin k → Sym2 (Fin N)} (self : G29Incidence.Layout G r f u e) : Function.Injective e
+'G29Incidence.Layout.col' does not depend on any axioms
+G29Incidence.Layout.vertices {N k : ℕ} {V : Type} {G : SimpleGraph V} {r : V} {f : V → Fin N} {u : Fin k → Fin N}
+  {e : Fin k → Sym2 (Fin N)} (self : G29Incidence.Layout G r f u e) (i : Fin k) : ∃ x, x ≠ r ∧ u i = f x
+'G29Incidence.Layout.vertices' does not depend on any axioms
+G29Incidence.Layout.rows {N k : ℕ} {V : Type} {G : SimpleGraph V} {r : V} {f : V → Fin N} {u : Fin k → Fin N}
+  {e : Fin k → Sym2 (Fin N)} (self : G29Incidence.Layout G r f u e) (x : V) : x ≠ r → ∃ i, u i = f x
+'G29Incidence.Layout.rows' does not depend on any axioms
+G29Incidence.Layout.edges {N k : ℕ} {V : Type} {G : SimpleGraph V} {r : V} {f : V → Fin N} {u : Fin k → Fin N}
+  {e : Fin k → Sym2 (Fin N)} (self : G29Incidence.Layout G r f u e) (j : Fin k) : ∃ a b, G.Adj a b ∧ e j = s(f a, f b)
+'G29Incidence.Layout.edges' does not depend on any axioms
+G29Incidence.Layout.cols {N k : ℕ} {V : Type} {G : SimpleGraph V} {r : V} {f : V → Fin N} {u : Fin k → Fin N}
+  {e : Fin k → Sym2 (Fin N)} (self : G29Incidence.Layout G r f u e) (a b : V) : G.Adj a b → ∃ j, e j = s(f a, f b)
+'G29Incidence.Layout.cols' does not depend on any axioms
+G29Incidence.minor {N k : ℕ} (σ : G29Incidence.Flip N) (u : Fin k → Fin N) (e : Fin k → Sym2 (Fin N)) :
+  Matrix (Fin k) (Fin k) ℝ
+'G29Incidence.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.expand_leaf {k : ℕ} (A : Matrix (Fin (k + 1)) (Fin (k + 1)) ℝ) (i j : Fin (k + 1)) (hp : |A i j| = 1)
+  (hz : ∀ (t : Fin (k + 1)), t ≠ j → A i t = 0) : |A.det| = |(A.submatrix i.succAbove j.succAbove).det|
+'G29Incidence.expand_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.avoids {N k : ℕ} {V : Type} {G : SimpleGraph V} {r : V} {f : V → Fin N} {u : Fin (k + 1) → Fin N}
+  {e : Fin (k + 1) → Sym2 (Fin N)} {l b : V} {j : Fin (k + 1)} (L : G29Incidence.Layout G r f u e)
+  (uniq : ∀ (x : V), G.Adj l x → x = b) (hj : e j = s(f l, f b)) {t : Fin (k + 1)} (ht : t ≠ j) {x y : V}
+  (h : G.Adj x y) (he : e t = s(f x, f y)) : x ≠ l ∧ y ≠ l
+'G29Incidence.avoids' depends on axioms: [Quot.sound]
+G29Incidence.reduced_layout {N k : ℕ} {V : Type} {G : SimpleGraph V} {r : V} {f : V → Fin N} {u : Fin (k + 1) → Fin N}
+  {e : Fin (k + 1) → Sym2 (Fin N)} {l b : V} {i j : Fin (k + 1)} (L : G29Incidence.Layout G r f u e) (hl : l ≠ r)
+  (uniq : ∀ (x : V), G.Adj l x → x = b) (hi : u i = f l) (hj : e j = s(f l, f b)) :
+  G29Incidence.Layout (SimpleGraph.induce {l}ᶜ G) ⟨r, ⋯⟩ (fun x => f ↑x) (u ∘ i.succAbove) (e ∘ j.succAbove)
+'G29Incidence.reduced_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.leaf_step {N k : ℕ} {V : Type} {G : SimpleGraph V} {r : V} {f : V → Fin N} {u : Fin (k + 1) → Fin N}
+  {e : Fin (k + 1) → Sym2 (Fin N)} [Fintype V] [DecidableRel G.Adj] (σ : G29Incidence.Flip N)
+  (L : G29Incidence.Layout G r f u e) (T : G.IsTree) (l : V) (hl : l ≠ r) (hd : G.degree l = 1) :
+  (SimpleGraph.induce {l}ᶜ G).IsTree ∧
+    ∃ i j b,
+      u i = f l ∧
+        G.Adj l b ∧
+          e j = s(f l, f b) ∧
+            |G29Incidence.minor σ u e i j| = 1 ∧
+              (∀ (t : Fin (k + 1)), t ≠ j → G29Incidence.minor σ u e i t = 0) ∧
+                G29Incidence.Layout (SimpleGraph.induce {l}ᶜ G) ⟨r, ⋯⟩ (fun x => f ↑x) (u ∘ i.succAbove)
+                    (e ∘ j.succAbove) ∧
+                  |(G29Incidence.minor σ u e).det| = |(G29Incidence.minor σ (u ∘ i.succAbove) (e ∘ j.succAbove)).det|
+'G29Incidence.leaf_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.nonroot_leaf {V : Type} {G : SimpleGraph V} [Fintype V] [DecidableRel G.Adj] [Nontrivial V] (T : G.IsTree)
+  (r : V) : ∃ l, l ≠ r ∧ G.degree l = 1
+'G29Incidence.nonroot_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.tree_minor {N k : ℕ} {V : Type} {G : SimpleGraph V} {r : V} {f : V → Fin N} [Fintype V]
+  [DecidableRel G.Adj] (σ : G29Incidence.Flip N) {u : Fin k → Fin N} {e : Fin k → Sym2 (Fin N)}
+  (L : G29Incidence.Layout G r f u e) (T : G.IsTree) : |(G29Incidence.minor σ u e).det| = 1
+'G29Incidence.tree_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.rooted_layout {N k : ℕ} (X : SimpleGraph (Fin N)) [DecidableRel X.Adj] (w : Fin N)
+  (a : Fin k ≃ { i // i ≠ w }) (b : Fin k ≃ ↥X.edgeFinset) :
+  G29Incidence.Layout X w id (fun i => ↑(a i)) fun j => ↑(b j)
+'G29Incidence.rooted_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.tree_order {N : ℕ} (X : SimpleGraph (Fin N)) [DecidableRel X.Adj] (w : Fin N) (T : X.IsTree) :
+  Nonempty ({ i // i ≠ w } ≃ ↥X.edgeFinset)
+'G29Incidence.tree_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.tree_det {N : ℕ} (X : SimpleGraph (Fin N)) [DecidableRel X.Adj] (w : Fin N) (σ : G29Incidence.Flip N)
+  (T : X.IsTree) (b : { i // i ≠ w } ≃ ↥X.edgeFinset) :
+  |((G29Incidence.rooted σ w).submatrix id fun j => ↑(b j)).det| = 1
+'G29Incidence.tree_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.reference_tree_det {N : ℕ} (X : SimpleGraph (Fin N)) [DecidableRel X.Adj] (w : Fin N) (T : X.IsTree)
+  (b : { i // i ≠ w } ≃ ↥X.edgeFinset) : |((P30.rootedInc w).submatrix id fun j => ↑(b j)).det| = 1
+'G29Incidence.reference_tree_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.tree_gram {N : ℕ} (X : SimpleGraph (Fin N)) [DecidableRel X.Adj] (w : Fin N) (σ : G29Incidence.Flip N)
+  (T : X.IsTree) : (P30.colGram (G29Incidence.rooted σ w) X.edgeFinset).det = 1
+'G29Incidence.tree_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.directed_gram {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (o : ↥G.edgeFinset → Fin N × Fin N)
+  (ho : ∀ (e : ↥G.edgeFinset), s((o e).1, (o e).2) = ↑e) :
+  have B := Matrix.of fun i e => (if i = (o e).1 then 1 else 0) - if i = (o e).2 then 1 else 0;
+  (∃ σ, B = G29Incidence.full G σ) ∧ B * B.transpose = SimpleGraph.lapMatrix ℝ G
+'G29Incidence.directed_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.cycle_gram {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (σ : G29Incidence.Flip N) (r : Fin N)
+  (hs : G.edgeFinset.card = Fintype.card { i // i ≠ r }) (hc : ¬G.IsAcyclic) :
+  (P30.colGram (G29Incidence.rooted σ r) G.edgeFinset).det = 0
+'G29Incidence.cycle_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.increasing {N : ℕ} : G29Incidence.Flip N
+'G29Incidence.increasing' depends on axioms: [Classical.choice]
+G29Incidence.increasing_entry {N : ℕ} (i : Fin N) {a b : Fin N} (h : a < b) :
+  G29Incidence.entry G29Incidence.increasing i s(a, b) = (if i = a then 1 else 0) - if i = b then 1 else 0
+'G29Incidence.increasing_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.k2_control :
+  have e := s(0, 1);
+  have a := G29Incidence.entry G29Incidence.increasing 0 e;
+  have b := G29Incidence.entry G29Incidence.increasing 1 e;
+  a * b = -1 ∧ -a * -b = -1 ∧ a * -b ≠ -1 ∧ ¬∃ i, ↑i = 0
+'G29Incidence.k2_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.triangle_control :
+  have a := fun i => G29Incidence.entry G29Incidence.increasing i s(0, 1);
+  have b := fun i => G29Incidence.entry G29Incidence.increasing i s(1, 2);
+  have c := fun i => G29Incidence.entry G29Incidence.increasing i s(0, 2);
+  (∀ (i : Fin 3), a i + b i - c i = 0) ∧ a 0 + b 0 + c 0 ≠ 0
+'G29Incidence.triangle_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Incidence.path_control :
+  have A := G29Incidence.minor G29Incidence.increasing Fin.succ fun j => s(j.castSucc, j.succ);
+  |A.det| = 1 ∧
+    |A 0 1| = 1 ∧
+      |(A.submatrix (Fin.succAbove 0) (Fin.succAbove 1)).det| = 0 ∧
+        |(A.submatrix (Fin.succAbove 1) (Fin.succAbove 1)).det| = 1
+'G29Incidence.path_control' depends on axioms: [propext, Classical.choice, Quot.sound]

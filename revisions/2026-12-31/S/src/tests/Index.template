@@ -1,0 +1,30 @@
+import Lean
+import Join
+IMPORTS
+open Lean Elab Command
+set_option maxHeartbeats 0
+set_option pp.fullNames true
+set_option pp.maxSteps 50000
+run_cmd do
+  let modules : Array Name := #[NAMES]
+  let env ← getEnv
+  let mods := env.header.moduleNames
+  for m in modules do
+    let some idx := env.getModuleIdx? m | throwError "module absent {m}"
+    let md := env.header.moduleData[idx.toNat]!
+    for ci in md.constants do
+      let n := ci.name
+      let r ← findDeclarationRanges? n
+      let line := r.map (fun d => d.selectionRange.pos.line) |>.getD 0
+      let last := r.map (fun d => d.range.endPos.line) |>.getD 0
+      let uses := ci.getUsedConstantsAsSet.toList.filter fun a =>
+        match env.getModuleIdxFor? a with
+        | some j => modules.contains mods[j.toNat]!
+        | _ => false
+      let ax ← collectAxioms n
+      let ty ← liftTermElabM do return (← Meta.ppExpr ci.type).pretty 160
+      let row := Json.mkObj [("module",toJson m.toString), ("name",toJson n.toString),
+        ("line",toJson line), ("end",toJson last), ("type",toJson ty),
+        ("axioms",toJson (ax.map Name.toString)), ("unsafe",toJson ci.isUnsafe),
+        ("uses",toJson (uses.map Name.toString))]
+      IO.println row.compress

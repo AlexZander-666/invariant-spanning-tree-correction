@@ -1,0 +1,81 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "scope": "",
+      "name": "prebuiltmathlib",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "external/prebuiltmathlib",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "prebuiltbatteries",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "external/prebuiltbatteries",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "prebuiltQq",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "external/prebuiltQq",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "prebuiltaesop",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "external/prebuiltaesop",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "prebuiltproofwidgets",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "external/prebuiltproofwidgets",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "prebuiltimportGraph",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "external/prebuiltimportGraph",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "prebuiltLeanSearchClient",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "external/prebuiltLeanSearchClient",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "prebuiltplausible",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "external/prebuiltplausible",
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "name": "adamInternal",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}

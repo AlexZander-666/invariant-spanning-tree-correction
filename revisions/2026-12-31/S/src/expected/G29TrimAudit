@@ -1,0 +1,80 @@
+P30.G29Trim.recovery.{u_3, u_4} {Γ : Type u_3} {V : Type u_4} [Group Γ] [MulAction Γ V] [Finite V] {T U : SimpleGraph V}
+  {ht : T.IsTree} {hu : U.IsTree} (it : Invariant Γ V T) (iu : Invariant Γ V U) (hf : ∀ (x : V), x ∉ fixedPoints Γ V)
+  {k : ℕ} (tr : Trace Γ ht k) :
+  ∃ q,
+    orbit Γ (Quotient.out ↑q) = stage T k ∧
+      Central T q ∧
+        (Central U q →
+          (∀ (a : Moving Γ V),
+              a ≠ q → parent ht (Quotient.out ↑q) (Quotient.out ↑a) = parent hu (Quotient.out ↑q) (Quotient.out ↑a)) →
+            T = U)
+'P30.G29Trim.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+equations:
+@[backward_defeq] theorem P30.G29Trim.stage.eq_1.{u_2} : ∀ {V : Type u_2} (T : SimpleGraph V), stage T 0 = Set.univ
+@[backward_defeq] theorem P30.G29Trim.stage.eq_2.{u_2} : ∀ {V : Type u_2} (T : SimpleGraph V) (i : ℕ),
+  stage T i.succ = trim T (stage T i)
+'P30.G29Trim.stage.eq_1' does not depend on any axioms
+'P30.G29Trim.stage.eq_2' does not depend on any axioms
+def P30.G29Trim.stage.{u_2} : {V : Type u_2} → SimpleGraph V → ℕ → Set V :=
+fun {V} T x => Nat.brecOn x (stage._f T)
+def P30.G29Trim.Trace.{u_2, u_3} : {V : Type u_2} →
+  {T : SimpleGraph V} → (Γ : Type u_3) → [inst : Group Γ] → [MulAction Γ V] → T.IsTree → ℕ → Prop :=
+fun {V} {T} Γ [Group Γ] [MulAction Γ V] ht k =>
+  (∀ i ≤ k, Stable Γ ht (stage T i) ∧ (induce (stage T i) T).IsTree) ∧
+    (∀ i < k, 2 < (stage T i).ncard ∧ (stage T (i + 1)).ncard < (stage T i).ncard) ∧ (stage T k).ncard ≤ 2
+P30.G29Trim.live_iff.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] [Finite V] {T : SimpleGraph V}
+  {ht : T.IsTree} {S : Set V} (hs : Stable Γ ht S) : (trim T S).Nonempty ↔ 2 < S.ncard
+P30.G29Trim.step.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] [Finite V] {T : SimpleGraph V}
+  {ht : T.IsTree} {S : Set V} (ha : Invariant Γ V T) (hs : Stable Γ ht S) (h : 2 < S.ncard) :
+  Stable Γ ht (trim T S) ∧ (induce (trim T S) T).IsTree ∧ (trim T S).ncard < S.ncard
+P30.G29Trim.terminates.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] [Finite V] {T : SimpleGraph V}
+  (ht : T.IsTree) (ha : Invariant Γ V T) : ∃ k, Trace Γ ht k
+P30.G29Trim.last_edge.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] [Finite V] {T : SimpleGraph V}
+  {ht : T.IsTree} (hf : ∀ (x : V), x ∉ fixedPoints Γ V) {k : ℕ} (tr : Trace Γ ht k) :
+  ∃ q s,
+    T.Adj (Quotient.out ↑q) s ∧
+      stage T k = {Quotient.out ↑q, s} ∧ orbit Γ (Quotient.out ↑q) = stage T k ∧ (stage T k).ncard = 2 ∧ Central T q
+P30.G29Trim.appendix {n : ℕ} (G : SimpleGraph (Fin n)) (hn : 514 ≤ n) (hf : Nat.card (F G) = 0) :
+  (∀ (T : SimpleGraph (Fin n)) (h : FixedTree G T),
+      ∃ k,
+        Trace ↥(aut G) ⋯ k ∧
+          ∃ q s,
+            T.Adj (Quotient.out ↑q) s ∧
+              stage T k = {Quotient.out ↑q, s} ∧
+                orbit (↥(aut G)) (Quotient.out ↑q) = stage T k ∧ (stage T k).ncard = 2 ∧ Central T q) ∧
+    count G ≤ Nat.card (H G) * n ^ (Nat.card (H G) - 1) ∧
+      Nat.card (H G) * n ^ (Nat.card (H G) - 1) ≤ n ^ Nat.card (H G) ∧ n ^ Nat.card (H G) ≤ n ^ (n - 4)
+P30.G29Trim.Controls.three :
+  have T := starGraph 0;
+  Trace ↥(aut T) ⋯ 1 ∧ stage T 1 = {0} ∧ 0 ∈ fixedPoints (↥(aut T)) (Fin 3) ∧ (stage T 1).ncard ≠ 2
+P30.G29Trim.Controls.two :
+  have T := starGraph 0;
+  Trace ↥(aut T) ⋯ 0 ∧
+    stage T 1 = ∅ ∧
+      (∀ (x : Fin 2), x ∉ fixedPoints (↥(aut T)) (Fin 2)) ∧
+        ∃ q, Central T q ∧ orbit (↥(aut T)) (Quotient.out ↑q) = stage T 0
+'P30.G29Trim.stage' does not depend on any axioms
+'P30.G29Trim.Trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P30.G29Trim.live_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P30.G29Trim.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P30.G29Trim.terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P30.G29Trim.last_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P30.G29Trim.appendix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P30.G29Trim.Controls.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P30.G29Trim.Controls.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.central_parent_eq.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {T U : SimpleGraph V}
+  (ht : T.IsTree) (hu : U.IsTree) (it : Invariant Γ V T) (iu : Invariant Γ V U) (hf : ∀ (x : V), x ∉ fixedPoints Γ V)
+  (q : Moving Γ V) (ct : Central T q) (cu : Central U q)
+  (hp :
+    ∀ (a : Moving Γ V),
+      a ≠ q → parent ht (Quotient.out ↑q) (Quotient.out ↑a) = parent hu (Quotient.out ↑q) (Quotient.out ↑a)) :
+  parent ht (Quotient.out ↑q) = parent hu (Quotient.out ↑q)
+P30.Orbit.tree_eq_of_parent_eq.{u_2} {V : Type u_2} {T U : SimpleGraph V} (ht : T.IsTree) (hu : U.IsTree) {r : V}
+  (he : parent ht r = parent hu r) : T = U
+P30.Orbit.edgeCode_card.{u_4, u_5} (J : Type u_4) (W : Type u_5) [Finite J] [Finite W] :
+  Nat.card (EdgeCode J W) = Nat.card J * Nat.card W ^ (Nat.card J - 1)
+P30.Orbit.centre_count.{u_1, u_2, u_3} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {ι : Type u_3} [Finite V]
+  (A : ι → SimpleGraph V) (hi : Function.Injective A) (ht : ∀ (i : ι), (A i).IsTree)
+  (ha : ∀ (i : ι), Invariant Γ V (A i)) (hf : ∀ (x : V), x ∉ fixedPoints Γ V) :
+  Nat.card ι ≤ Nat.card (Moving Γ V) * Nat.card V ^ (Nat.card (Moving Γ V) - 1)
+P30.Orbit.unrooted_power {n h : ℕ} (hs : 2 * h ≤ n) : h * n ^ (h - 1) ≤ n ^ h

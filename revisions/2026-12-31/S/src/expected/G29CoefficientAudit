@@ -1,0 +1,82 @@
+G29Coefficient.plusPoly {s : ℕ} (G : SimpleGraph (Fin s)) [DecidableRel G.Adj] : Polynomial ℝ
+'G29Coefficient.plusPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.plusPoly_det {s : ℕ} (G : SimpleGraph (Fin s)) [DecidableRel G.Adj] :
+  G29Coefficient.plusPoly G = ((Matrix.scalar (Fin s)) Polynomial.X + (SimpleGraph.lapMatrix ℝ G).map ⇑Polynomial.C).det
+'G29Coefficient.plusPoly_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.coeff_eq_sum {s : ℕ} (G : SimpleGraph (Fin s)) [DecidableRel G.Adj] (hs : 2 ≤ s) :
+  (G29Coefficient.plusPoly G).coeff 1 = ∑ r, P30.lapMinor G r
+'G29Coefficient.coeff_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.tau {s : ℕ} (H : SimpleGraph (Fin s)) : ℕ
+'G29Coefficient.tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.sum_eq_order_mul {s : ℕ} (G : SimpleGraph (Fin s)) [DecidableRel G.Adj] :
+  ∑ r, P30.lapMinor G r = ↑s * ↑(G29Coefficient.tau G)
+'G29Coefficient.sum_eq_order_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.plus_eval {s : ℕ} (G : SimpleGraph (Fin s)) [DecidableRel G.Adj] (z : ℝ) :
+  Polynomial.eval z (G29Coefficient.plusPoly G) = ((Matrix.scalar (Fin s)) z + SimpleGraph.lapMatrix ℝ G).det
+'G29Coefficient.plus_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.plus_shift {s : ℕ} (G : SimpleGraph (Fin s)) [DecidableRel G.Adj] (z : ℝ) :
+  ((Matrix.scalar (Fin s)) z + SimpleGraph.lapMatrix ℝ G).det =
+    (-1) ^ s * ((Matrix.scalar (Fin s)) (-z) - SimpleGraph.lapMatrix ℝ G).det
+'G29Coefficient.plus_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.full_eval {s : ℕ} (G : SimpleGraph (Fin s)) [DecidableRel G.Adj] (z : ℝ) :
+  Polynomial.eval z (G29Coefficient.plusPoly G) = ∏ i, (z + P30.lapEigen G i)
+'G29Coefficient.full_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.Reduced {s : ℕ} (G : SimpleGraph (Fin s)) [DecidableRel G.Adj] (μ : Fin (s - 1) → ℝ) : Prop
+'G29Coefficient.Reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.factorization {s : ℕ} {G : SimpleGraph (Fin s)} [DecidableRel G.Adj] {μ : Fin (s - 1) → ℝ}
+  (h : G29Coefficient.Reduced G μ) : G29Coefficient.plusPoly G = Polynomial.X * ∏ i, (Polynomial.X + Polynomial.C (μ i))
+'G29Coefficient.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.coeff_eq_product {s : ℕ} {G : SimpleGraph (Fin s)} [DecidableRel G.Adj] {μ : Fin (s - 1) → ℝ}
+  (h : G29Coefficient.Reduced G μ) : (G29Coefficient.plusPoly G).coeff 1 = ∏ i, μ i
+'G29Coefficient.coeff_eq_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.order_mul_eq_product {s : ℕ} {G : SimpleGraph (Fin s)} [DecidableRel G.Adj] {μ : Fin (s - 1) → ℝ}
+  (hs : 2 ≤ s) (h : G29Coefficient.Reduced G μ) : ↑s * ↑(G29Coefficient.tau G) = ∏ i, μ i
+'G29Coefficient.order_mul_eq_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.disconnected {s : ℕ} {G : SimpleGraph (Fin s)} [DecidableRel G.Adj] {μ : Fin (s - 1) → ℝ} (hs : 2 ≤ s)
+  (h : G29Coefficient.Reduced G μ) (hd : ¬G.Connected) :
+  (∀ (r : Fin s), P30.lapMinor G r = 0) ∧
+    G29Coefficient.tau G = 0 ∧ (G29Coefficient.plusPoly G).coeff 1 = 0 ∧ ∏ i, μ i = 0 ∧ ∃ i, μ i = 0
+'G29Coefficient.disconnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.normalization {s : ℕ} (H : SimpleGraph (Fin s)) [DecidableRel H.Adj] (hs : 2 ≤ s) :
+  ∃ ν,
+    G29Coefficient.Reduced H ν ∧
+      ((Matrix.scalar (Fin s)) Polynomial.X + (SimpleGraph.lapMatrix ℝ H).map ⇑Polynomial.C).det =
+          Polynomial.X * ∏ i, (Polynomial.X + Polynomial.C (ν i)) ∧
+        (G29Coefficient.plusPoly H).coeff 1 = ∑ r, P30.lapMinor H r ∧
+          ∑ r, P30.lapMinor H r = ↑s * ↑(G29Coefficient.tau H) ∧
+            ↑s * ↑(G29Coefficient.tau H) = ∏ i, ν i ∧ (¬H.Connected → G29Coefficient.tau H = 0 ∧ ∃ i, ν i = 0)
+'G29Coefficient.normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.reduced_mem {s : ℕ} {G : SimpleGraph (Fin s)} [DecidableRel G.Adj] {μ : Fin (s - 1) → ℝ}
+  (h : G29Coefficient.Reduced G μ) (i : Fin (s - 1)) : ∃ j, P30.lapEigen G j = μ i
+'G29Coefficient.reduced_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.complete_witness {s : ℕ} (hs : 2 ≤ s) : ∃ ν, G29Coefficient.Reduced ⊤ ν ∧ ∀ (i : Fin (s - 1)), ν i = ↑s
+'G29Coefficient.complete_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.complete_entries {s : ℕ} {μ : Fin (s - 1) → ℝ} (hs : 2 ≤ s) (h : G29Coefficient.Reduced ⊤ μ)
+  (i : Fin (s - 1)) : μ i = ↑s
+'G29Coefficient.complete_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.complete {s : ℕ} (hs : 2 ≤ s) :
+  G29Coefficient.plusPoly ⊤ = Polynomial.X * (Polynomial.X + Polynomial.C ↑s) ^ (s - 1) ∧
+    G29Coefficient.tau ⊤ = s ^ (s - 2)
+'G29Coefficient.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.k2_det : G29Coefficient.plusPoly ⊤ = Polynomial.X * (Polynomial.X + 2)
+'G29Coefficient.k2_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.k2_check :
+  G29Coefficient.tau ⊤ = 1 ∧
+    (G29Coefficient.plusPoly ⊤).coeff 1 = 2 ∧
+      (G29Coefficient.plusPoly ⊤).coeff 1 ≠ ↑(G29Coefficient.tau ⊤) ∧ (G29Coefficient.plusPoly ⊤).coeff 1 ≠ -2
+'G29Coefficient.k2_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.isolates_check :
+  G29Coefficient.plusPoly ⊥ = Polynomial.X ^ 2 ∧
+    G29Coefficient.tau ⊥ = 0 ∧
+      (G29Coefficient.plusPoly ⊥).coeff 1 = 0 ∧ ∃ ν, G29Coefficient.Reduced ⊥ ν ∧ ν 0 = 0 ∧ ∏ i, ν i ≠ 1
+'G29Coefficient.isolates_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Coefficient.odd_shift_check :
+  ((Matrix.scalar (Fin 3)) 1 + SimpleGraph.lapMatrix ℝ ⊥).det = 1 ∧
+    ((Matrix.scalar (Fin 3)) (-1) - SimpleGraph.lapMatrix ℝ ⊥).det = -1
+'G29Coefficient.odd_shift_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+def G29Coefficient.plusPoly : {s : ℕ} → (G : SimpleGraph (Fin s)) → [DecidableRel G.Adj] → Polynomial ℝ :=
+fun {s} G [DecidableRel G.Adj] => (-SimpleGraph.lapMatrix ℝ G).charpoly
+def G29Coefficient.Reduced : {s : ℕ} → (G : SimpleGraph (Fin s)) → [DecidableRel G.Adj] → (Fin (s - 1) → ℝ) → Prop :=
+fun {s} G [DecidableRel G.Adj] μ => ∀ (f : ℝ → ℝ), ∏ i, f (P30.lapEigen G i) = f 0 * ∏ i, f (μ i)
+def G29Coefficient.tau : {s : ℕ} → SimpleGraph (Fin s) → ℕ :=
+fun {s} H => Nat.card { T // T ≤ H ∧ T.IsTree }

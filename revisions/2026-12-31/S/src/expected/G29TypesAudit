@@ -1,0 +1,155 @@
+P30.G29Types.Same.{u, v} {V : Type u} {W : Type v} (G : SimpleGraph V) (c : V → Bool) (H : SimpleGraph W)
+  (d : W → Bool) : Prop
+'P30.G29Types.Same' depends on axioms: [Quot.sound]
+P30.G29Types.Same.symm.{u, v} {V : Type u} {W : Type v} {G : SimpleGraph V} {H : SimpleGraph W} {c : V → Bool}
+  {d : W → Bool} (h : P30.G29Types.Same G c H d) : P30.G29Types.Same H d G c
+'P30.G29Types.Same.symm' depends on axioms: [propext, Quot.sound]
+P30.G29Types.Same.trans.{u, v, w} {V : Type u} {W : Type v} {X : Type w} {G : SimpleGraph V} {H : SimpleGraph W}
+  {K : SimpleGraph X} {c : V → Bool} {d : W → Bool} {f : X → Bool} (h : P30.G29Types.Same G c H d)
+  (h' : P30.G29Types.Same H d K f) : P30.G29Types.Same G c K f
+'P30.G29Types.Same.trans' depends on axioms: [Quot.sound]
+P30.G29Types.collision.{u, v} {V : Type u} {W : Type v} {G : SimpleGraph V} {H : SimpleGraph W} {c : V → Bool}
+  {d : W → Bool} {r : V} {s : W} {T U : P30.PlaneTree} (h : P30.Coloured.Represents G c r T)
+  (k : P30.Coloured.Represents H d s U) (he : T.bits = U.bits) : P30.G29Types.Same G c H d
+'P30.G29Types.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.Labelled (t : ℕ) : Type
+'P30.G29Types.Labelled' does not depend on any axioms
+P30.G29Types.byIso (t : ℕ) : Setoid (P30.G29Types.Labelled t)
+'P30.G29Types.byIso' depends on axioms: [propext, Quot.sound]
+P30.G29Types.Shape (t : ℕ) : Type
+'P30.G29Types.Shape' depends on axioms: [propext, Quot.sound]
+P30.G29Types.shape {t : ℕ} (A : P30.G29Types.Labelled t) : P30.G29Types.Shape t
+'P30.G29Types.shape' depends on axioms: [propext, Quot.sound]
+P30.G29Types.shape_eq {t : ℕ} (A B : P30.G29Types.Labelled t) :
+  P30.G29Types.shape A = P30.G29Types.shape B ↔ P30.G29Types.Same A.G A.c B.G B.c
+'P30.G29Types.shape_eq' depends on axioms: [propext, Quot.sound]
+P30.G29Types.label.{u} {t : ℕ} {V : Type u} [Finite V] (G : SimpleGraph V) (c : V → Bool) (h : G.IsTree)
+  (ht : Nat.card V ≤ t) : P30.G29Types.Labelled t
+'P30.G29Types.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.label_same.{u} {t : ℕ} {V : Type u} [Finite V] (G : SimpleGraph V) (c : V → Bool) (h : G.IsTree)
+  (ht : Nat.card V ≤ t) : P30.G29Types.Same (P30.G29Types.label G c h ht).G (P30.G29Types.label G c h ht).c G c
+'P30.G29Types.label_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.classify.{u, v} {t : ℕ} {V : Type u} {W : Type v} [Finite V] [Finite W] (G : SimpleGraph V) (c : V → Bool)
+  (h : G.IsTree) (ht : Nat.card V ≤ t) (H : SimpleGraph W) (d : W → Bool) (k : H.IsTree) (kt : Nat.card W ≤ t) :
+  P30.G29Types.shape (P30.G29Types.label G c h ht) = P30.G29Types.shape (P30.G29Types.label H d k kt) ↔
+    P30.G29Types.Same G c H d
+'P30.G29Types.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.Presents {t : ℕ} (q : P30.G29Types.Shape t) (T : P30.PlaneTree) : Prop
+'P30.G29Types.Presents' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.presentable {t : ℕ} (q : P30.G29Types.Shape t) : ∃ T, P30.G29Types.Presents q T
+'P30.G29Types.presentable' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.shape_collision {t : ℕ} {q p : P30.G29Types.Shape t} {T U : P30.PlaneTree} (h : P30.G29Types.Presents q T)
+  (k : P30.G29Types.Presents p U) (he : T.bits = U.bits) : q = p
+'P30.G29Types.shape_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.order_le {t : ℕ} {q : P30.G29Types.Shape t} {T : P30.PlaneTree} (h : P30.G29Types.Presents q T) :
+  T.size ≤ t
+'P30.G29Types.order_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.encode {t : ℕ} (T : P30.G29Types.Shape t → P30.PlaneTree)
+  (h : ∀ (q : P30.G29Types.Shape t), P30.G29Types.Presents q (T q)) (q : P30.G29Types.Shape t) : P30.ShortCode t
+'P30.G29Types.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.readback {t : ℕ} (T : P30.G29Types.Shape t → P30.PlaneTree)
+  (h : ∀ (q : P30.G29Types.Shape t), P30.G29Types.Presents q (T q)) (q : P30.G29Types.Shape t) :
+  List.ofFn (P30.G29Types.encode T h q).snd = (T q).bits
+'P30.G29Types.readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.encode_injective {t : ℕ} (T : P30.G29Types.Shape t → P30.PlaneTree)
+  (h : ∀ (q : P30.G29Types.Shape t), P30.G29Types.Presents q (T q)) : Function.Injective (P30.G29Types.encode T h)
+'P30.G29Types.encode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.embedding (t : ℕ) : P30.G29Types.Shape t ↪ P30.ShortCode t
+'P30.G29Types.embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.finiteShape (t : ℕ) : Finite (P30.G29Types.Shape t)
+'P30.G29Types.finiteShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.C (t : ℕ) : ℕ
+'P30.G29Types.C' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.C_le (t : ℕ) : P30.G29Types.C t ≤ Fintype.card (P30.ShortCode t)
+'P30.G29Types.C_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.geometric (t : ℕ) :
+  P30.G29Types.C t ≤ ∑ k, 2 ^ (1 + 3 * ↑k) ∧ ∑ k, 2 ^ (1 + 3 * ↑k) = 2 * (8 ^ t - 1) / 7 ∧ 2 * (8 ^ t - 1) / 7 < 8 ^ t
+'P30.G29Types.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.geometric_real (t : ℕ) :
+  ↑(P30.G29Types.C t) ≤ ∑ k, 2 ^ (1 + 3 * ↑k) ∧
+    ∑ k, 2 ^ (1 + 3 * ↑k) = 2 * (8 ^ t - 1) / 7 ∧ 2 * (8 ^ t - 1) / 7 < 8 ^ t
+'P30.G29Types.geometric_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.Small.{u} {V : Type u} (F : SimpleGraph V) (t : ℕ) : Type u
+'P30.G29Types.Small' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.actual.{u} {V : Type u} {F : SimpleGraph V} {t : ℕ} [Finite V] (c : V → Bool)
+  (i : P30.G29Types.Small F t) : P30.G29Types.Shape t
+'P30.G29Types.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.actual_injective.{u} {V : Type u} {F : SimpleGraph V} {c : V → Bool} [Finite V]
+  (hr : P30.Coloured.Rigid F c) (t : ℕ) : Function.Injective (P30.G29Types.actual c)
+'P30.G29Types.actual_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.small_le.{u} {V : Type u} {F : SimpleGraph V} {c : V → Bool} [Finite V] (hr : P30.Coloured.Rigid F c)
+  (t : ℕ) : Nat.card (P30.G29Types.Small F t) ≤ P30.G29Types.C t
+'P30.G29Types.small_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.component_count.{u} {V : Type u} {F : SimpleGraph V} {c : V → Bool} [Fintype V]
+  (hr : P30.Coloured.Rigid F c) (t : ℕ) :
+  ↑(Nat.card (P30.Coloured.Trees F)) ≤ ↑(P30.G29Types.C t) + ↑(Fintype.card V) / (↑t + 1)
+'P30.G29Types.component_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.coarse_count.{u} {V : Type u} {F : SimpleGraph V} {c : V → Bool} {t : ℕ} [Fintype V]
+  (hr : P30.Coloured.Rigid F c) (ht : 0 < t) :
+  ↑(Nat.card (P30.Coloured.Trees F)) ≤ ↑(P30.G29Types.C t) + ↑(Fintype.card V) / ↑t
+'P30.G29Types.coarse_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.cutoff {N : ℕ} (hN : 512 ≤ N) :
+  P30.upperCut N = ⌊Real.log ↑N / Real.log 2 / 6⌋₊ ∧
+    1 ≤ P30.upperCut N ∧ 8 ^ P30.upperCut N ≤ √↑N ∧ Real.log ↑N / (6 * Real.log 2) < ↑(P30.upperCut N) + 1
+'P30.G29Types.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.manuscript {N : ℕ} {G : SimpleGraph (Fin (N + 2))} {u v : Fin (N + 2)} (hn : 512 ≤ N)
+  (hg : ∀ (p : Equiv.Perm (Fin (N + 2))), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v)
+  (e : Fin N ≃ ↑(P30.oldSet u v)) :
+  have t := P30.upperCut N;
+  have a := Nat.card (P30.Coloured.Trees (P30.missingOld G e));
+  ↑a ≤ ↑(P30.G29Types.C t) + ↑N / (↑t + 1) ∧
+    ↑(P30.G29Types.C t) + ↑N / (↑t + 1) ≤ √↑N + 6 * Real.log 2 * ↑N / Real.log ↑N
+'P30.G29Types.manuscript' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.C_zero : P30.G29Types.C 0 = 0
+'P30.G29Types.C_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.point (b : Bool) : P30.G29Types.Labelled 1
+'P30.G29Types.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.point_injective : Function.Injective fun b => P30.G29Types.shape (P30.G29Types.point b)
+'P30.G29Types.point_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.point_bits (b : Bool) :
+  P30.G29Types.Presents (P30.G29Types.shape (P30.G29Types.point b)) { colour := b, children := P30.PlaneForest.nil } ∧
+    { colour := b, children := P30.PlaneForest.nil }.bits = [b]
+'P30.G29Types.point_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.C_one : P30.G29Types.C 1 = 2
+'P30.G29Types.C_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.unused_type : ∃ F c, P30.Coloured.Rigid F c ∧ Nat.card (P30.G29Types.Small F 1) < P30.G29Types.C 1
+'P30.G29Types.unused_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.edge : SimpleGraph Bool
+'P30.G29Types.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.edge_tree : P30.G29Types.edge.IsTree
+'P30.G29Types.edge_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.pair (b : Bool) : P30.PlaneTree
+'P30.G29Types.pair' does not depend on any axioms
+P30.G29Types.rootMap (b : Bool) : Unit ⊕ Unit ≃ Bool
+'P30.G29Types.rootMap' does not depend on any axioms
+P30.G29Types.pair_rep (b : Bool) : P30.Coloured.Represents P30.G29Types.edge id b (P30.G29Types.pair b)
+'P30.G29Types.pair_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.reroot :
+  ∃ q,
+    P30.G29Types.Presents q (P30.G29Types.pair Bool.false) ∧
+      P30.G29Types.Presents q (P30.G29Types.pair Bool.true) ∧
+        (P30.G29Types.pair Bool.false).bits = [Bool.false, Bool.true, Bool.true, Bool.false] ∧
+          (P30.G29Types.pair Bool.true).bits = [Bool.true, Bool.true, Bool.false, Bool.false] ∧
+            (P30.G29Types.pair Bool.false).bits ≠ (P30.G29Types.pair Bool.true).bits
+'P30.G29Types.reroot' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.extra_marker (T U : P30.PlaneTree) : T.bits ++ [Bool.false] ≠ U.bits
+'P30.G29Types.extra_marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.sentinel_test :
+  P30.PlaneTree.decode (P30.G29Types.pair Bool.false).bits = Option.some (P30.G29Types.pair Bool.false) ∧
+    P30.PlaneTree.decode ((P30.G29Types.pair Bool.false).bits ++ [Bool.false]) = Option.none
+'P30.G29Types.sentinel_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29Types.Labelled.mk {t : ℕ} (n : ℕ) (pos : 1 ≤ n) (le : n ≤ t) (G : SimpleGraph (Fin n)) (tree : G.IsTree)
+  (c : Fin n → Bool) : P30.G29Types.Labelled t
+'P30.G29Types.Labelled.mk' does not depend on any axioms
+P30.G29Types.Labelled.n {t : ℕ} (self : P30.G29Types.Labelled t) : ℕ
+'P30.G29Types.Labelled.n' does not depend on any axioms
+P30.G29Types.Labelled.pos {t : ℕ} (self : P30.G29Types.Labelled t) : 1 ≤ self.n
+'P30.G29Types.Labelled.pos' does not depend on any axioms
+P30.G29Types.Labelled.le {t : ℕ} (self : P30.G29Types.Labelled t) : self.n ≤ t
+'P30.G29Types.Labelled.le' does not depend on any axioms
+P30.G29Types.Labelled.G {t : ℕ} (self : P30.G29Types.Labelled t) : SimpleGraph (Fin self.n)
+'P30.G29Types.Labelled.G' does not depend on any axioms
+P30.G29Types.Labelled.tree {t : ℕ} (self : P30.G29Types.Labelled t) : self.G.IsTree
+'P30.G29Types.Labelled.tree' does not depend on any axioms
+P30.G29Types.Labelled.c {t : ℕ} (self : P30.G29Types.Labelled t) : Fin self.n → Bool
+'P30.G29Types.Labelled.c' does not depend on any axioms

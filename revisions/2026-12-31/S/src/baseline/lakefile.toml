@@ -1,0 +1,13 @@
+name = "invariantTrees"
+version = "1.0.0"
+defaultTargets = ["InvariantTrees"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "InvariantTrees"
+roots = ["Assembly", "Audit", "Blocks", "Bridge", "Build", "CauchyGram", "Cayley", "Colour", "Compare", "Complement", "ComplementBridge", "ComponentBound", "Cut", "Encoding", "Forest", "IncidenceMinors", "InvariantTrees", "Leaves", "Lower", "MatrixTree", "MinorConnected", "Orbit", "Pair", "PlaneRep", "SignedIncidence", "Spectrum", "SpectrumLower", "Spine", "Target", "TargetSemantics", "Transport", "Twins", "Upper"]

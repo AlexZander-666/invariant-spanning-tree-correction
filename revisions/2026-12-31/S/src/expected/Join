@@ -1,0 +1,26 @@
+Join.coefficient {N : ℕ} (F : SimpleGraph (Fin N)) [DecidableRel F.Adj] (hn : 2 ≤ N) :
+  have μ := G29Restriction.values F ⋯;
+  (G29Coefficient.plusPoly F).coeff 1 = ∑ r, lapMinor F r ∧
+    (G29Coefficient.plusPoly F).coeff 1 = ∏ i, μ i ∧ ↑N * ↑(Nat.card (Spanning F)) = ∏ i, μ i
+'Join.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Join.product {N : ℕ} {G : SimpleGraph (Fin (N + 2))} {u v : Fin (N + 2)} (hn : 0 < N) (h : u ≠ v)
+  (hg : ∀ (p : Equiv.Perm (Fin (N + 2))), Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v) (e : Fin N ≃ ↑(oldSet u v)) :
+  have F := missingOld G e;
+  have s := Nat.card (Shared G u v);
+  have μ := G29Restriction.values F hn;
+  count G = s * Nat.card (Spanning Fᶜ) ∧
+    (∀ (i : Fin (N - 1)), 0 ≤ μ i ∧ μ i ≤ ↑N) ∧
+      ∑ i, μ i = 2 * ↑F.edgeFinset.card ∧ ratio G = ↑s / ↑N * ∏ i, (1 - μ i / ↑N)
+'Join.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Join.upper {N : ℕ} {G : SimpleGraph (Fin (N + 2))} {u v : Fin (N + 2)} (hn : 512 ≤ N) (h : u ≠ v)
+  (hg : ∀ (p : Equiv.Perm (Fin (N + 2))), Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v) (e : Fin N ≃ ↑(oldSet u v)) :
+  ratio G - rexp (-2) ≤ 14 / log ↑N
+'Join.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Join.from_count {N : ℕ} {G : SimpleGraph (Fin (N + 2))} (hn : 512 ≤ N) (hc : count G ≤ (N + 2) ^ (N + 2 - 4)) :
+  ratio G - rexp (-2) ≤ 14 / log ↑N
+'Join.from_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Join.trace_count {n : ℕ} (A : SimpleGraph (Fin n)) (hf : Nat.card (F A) = 0) :
+  count A ≤ Nat.card (H A) * n ^ (Nat.card (H A) - 1)
+'Join.trace_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Join.integrated : Explicit
+'Join.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]

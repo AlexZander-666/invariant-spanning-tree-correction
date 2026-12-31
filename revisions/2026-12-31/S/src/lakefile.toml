@@ -1,0 +1,40 @@
+name = "adamInternal"
+defaultTargets = ["G29Proof"]
+moreLeanArgs = ["-j1", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "G29Proof"
+srcDir = "proof"
+roots = ["Assembly", "Blocks", "Bridge", "Build", "CauchyGram", "Cayley", "Colour", "Compare", "Complement", "ComplementBridge", "ComponentBound", "CostCheck", "Cut", "Encoding", "Forest", "G29Coefficient", "G29Diameter", "G29Energy", "G29Graph", "G29Incidence", "G29IncidenceBridge", "G29IncidenceCycle", "G29IncidenceLeaf", "G29IncidenceTree", "G29Limits", "G29Log", "G29Restriction", "G29Trim", "G29Types", "G29TypesBound", "G29Words", "IncidenceMinors", "InvariantTrees", "Leaves", "Lower", "MatrixTree", "MinorConnected", "Orbit", "Pair", "PlaneRep", "SignedIncidence", "Spectrum", "SpectrumLower", "Spine", "Target", "TargetSemantics", "Transport", "Twins", "Upper"]
+
+[[require]]
+name = "prebuiltplausible"
+path = "external/prebuiltplausible"
+
+[[require]]
+name = "prebuiltLeanSearchClient"
+path = "external/prebuiltLeanSearchClient"
+
+[[require]]
+name = "prebuiltimportGraph"
+path = "external/prebuiltimportGraph"
+
+[[require]]
+name = "prebuiltproofwidgets"
+path = "external/prebuiltproofwidgets"
+
+[[require]]
+name = "prebuiltaesop"
+path = "external/prebuiltaesop"
+
+[[require]]
+name = "prebuiltQq"
+path = "external/prebuiltQq"
+
+[[require]]
+name = "prebuiltbatteries"
+path = "external/prebuiltbatteries"
+
+[[require]]
+name = "prebuiltmathlib"
+path = "external/prebuiltmathlib"

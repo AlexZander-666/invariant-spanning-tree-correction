@@ -1,0 +1,998 @@
+P30.matrixTree_proved : P30.MatrixTree
+'P30.matrixTree_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.construction_all (N : ℕ) (hN : 512 ≤ N) : P30.Construction N
+'P30.construction_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.ComponentBound : Prop
+'P30.ComponentBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.from_components (hc : P30.ComponentBound) : P30.Explicit
+'P30.from_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.BlockBounds (N k b q r : ℕ) : Prop
+'P30.BlockBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.block_pow (k : ℕ) (hk : 9 ≤ k) : 56 * k ≤ 2 ^ k
+'P30.block_pow' depends on axioms: [propext, Quot.sound]
+P30.block_log {N k b : ℕ} (hkN : 2 ^ k ≤ N) (hbk : b ≤ 4 * k) : ↑b ≤ 8 * Real.log ↑N
+'P30.block_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.block_quotient (N b : ℕ) (hb : 0 < b) : ↑N / ↑b - 1 ≤ ↑(N / b)
+'P30.block_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.blockBounds (N : ℕ) (hN : 512 ≤ N) :
+  have k := Nat.log 2 N;
+  have b := 3 * k + 7;
+  P30.BlockBounds N k b (N / b) (N % b)
+'P30.blockBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.BlockBounds.codes {N k b q r : ℕ} (h : P30.BlockBounds N k b q r) : Nonempty (Fin q ↪ Fin k → Bool)
+'P30.BlockBounds.codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.BlockBounds.last_cases {N k b q r : ℕ} (h : P30.BlockBounds N k b q r) :
+  r = 0 ∧ b + r = b ∨ r = 1 ∧ b + r = b + 1 ∨ 2 ≤ r ∧ r < b ∧ b < b + r
+'P30.BlockBounds.last_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.BlockBounds.sum_sizes {N k b q r : ℕ} (h : P30.BlockBounds N k b q r) (last : Fin q) :
+  ∑ i, (b + if i = last then r else 0) = N
+'P30.BlockBounds.sum_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.BlockBounds.sum_edges {N k b q r : ℕ} (h : P30.BlockBounds N k b q r) (last : Fin q) :
+  ∑ i, ((b + if i = last then r else 0) - 1) = N - q
+'P30.BlockBounds.sum_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.BlockBounds.card_blocks.{u_1} {N k b q r : ℕ} (h : P30.BlockBounds N k b q r) (last : Fin q) (V : Fin q → Type u_1)
+  [(i : Fin q) → Fintype (V i)] (hc : ∀ (i : Fin q), Fintype.card (V i) = b + if i = last then r else 0) :
+  Fintype.card ((i : Fin q) × V i) = N
+'P30.BlockBounds.card_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.ratio {N : ℕ} (G : SimpleGraph (Fin (N + 2))) : ℝ
+'P30.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.SmallAction {N : ℕ} (G : SimpleGraph (Fin (N + 2))) : Prop
+'P30.SmallAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.PairData {N : ℕ} (G : SimpleGraph (Fin (N + 2))) : Prop
+'P30.PairData' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Construction (N : ℕ) : Prop
+'P30.Construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.reduce_upper {N : ℕ} (hn : 512 ≤ N) (G : SimpleGraph (Fin (N + 2))) (h : P30.SmallAction G ∨ P30.PairData G) :
+  P30.ratio G ≤ Real.exp (-2) + 14 / Real.log ↑N
+'P30.reduce_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.reduce_explicit (build : ∀ (N : ℕ), 512 ≤ N → P30.Construction N)
+  (split :
+    ∀ (N : ℕ), 512 ≤ N → ∀ (G : SimpleGraph (Fin (N + 2))), P30.Eligible G → P30.SmallAction G ∨ P30.PairData G) :
+  P30.Explicit
+'P30.reduce_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.MatrixTree : Prop
+'P30.MatrixTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.build_all (mt : P30.MatrixTree) (N : ℕ) (hN : 512 ≤ N) : P30.Construction N
+'P30.build_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.colGram.{u_1, u_2} {ι : Type u_1} {E : Type u_2} (B : Matrix ι E ℝ) (S : Finset E) : Matrix ι ι ℝ
+'P30.colGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.det_colGram_expand.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι] [DecidableEq ι] (B : Matrix ι E ℝ)
+  (S : Finset E) : (P30.colGram B S).det = ∑ f ∈ Fintype.piFinset fun x => S, (B.submatrix id f).det * ∏ i, B i (f i)
+'P30.det_colGram_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.det_colGram_inj.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι] [DecidableEq ι] [DecidableEq E]
+  (B : Matrix ι E ℝ) (S : Finset E) :
+  (P30.colGram B S).det =
+    ∑ f ∈ Fintype.piFinset fun x => S with Function.Injective f, (B.submatrix id f).det * ∏ i, B i (f i)
+'P30.det_colGram_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.cauchy_gram.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι] [DecidableEq ι] [DecidableEq E] (B : Matrix ι E ℝ)
+  (S : Finset E) : (P30.colGram B S).det = ∑ T ∈ Finset.powersetCard (Fintype.card ι) S, (P30.colGram B T).det
+'P30.cauchy_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.colGram_square.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι] [DecidableEq ι] (B : Matrix ι E ℝ)
+  (S : Finset E) (e : ι ≃ ↥S) : (P30.colGram B S).det = (B.submatrix id fun i => ↑(e i)).det ^ 2
+'P30.colGram_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.MatrixTreeInput : Prop
+'P30.Orbit.MatrixTreeInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.treeEquiv.{u_1, u_2} {V : Type u_1} {W : Type u_2} (e : V ≃ W) : P30.Orbit.TreeSpace V ≃ P30.Orbit.TreeSpace W
+'P30.Orbit.treeEquiv' depends on axioms: [propext, Quot.sound]
+P30.Orbit.empty_laplacian (N : ℕ) : SimpleGraph.lapMatrix ℝ ⊥ = 0
+'P30.Orbit.empty_laplacian' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.top_minor_times_sq {N : ℕ} (r : Fin N) : ↑N ^ 2 * P30.lapMinor ⊤ r = ↑N ^ N
+'P30.Orbit.top_minor_times_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.top_minor {N : ℕ} (r : Fin N) (hN : 2 ≤ N) : P30.lapMinor ⊤ r = ↑N ^ (N - 2)
+'P30.Orbit.top_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.fin_tree_minor (mt : P30.Orbit.MatrixTreeInput) {N : ℕ} (r : Fin N) :
+  ↑(Nat.card (P30.Orbit.TreeSpace (Fin N))) = P30.lapMinor ⊤ r
+'P30.Orbit.fin_tree_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.tree_card.{u_1} (mt : P30.Orbit.MatrixTreeInput) (V : Type u_1) [Finite V] (h : 2 ≤ Nat.card V) :
+  Nat.card (P30.Orbit.TreeSpace V) = Nat.card V ^ (Nat.card V - 2)
+'P30.Orbit.tree_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.tree_card_all.{u_1} (mt : P30.Orbit.MatrixTreeInput) (V : Type u_1) [Finite V] :
+  Nat.card (P30.Orbit.TreeSpace V) = if Nat.card V = 0 then 0 else Nat.card V ^ (Nat.card V - 2)
+'P30.Orbit.tree_card_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.split_of_matrixTree (mt : P30.Orbit.MatrixTreeInput) {n : ℕ} (G : SimpleGraph (Fin n)) (hg : P30.Eligible G) :
+  (∃ f h, f ≤ n - 3 ∧ 2 * h ≤ n - f ∧ P30.count G ≤ f ^ (f - 2) * n ^ h) ∨
+    ∃ u v, u ≠ v ∧ ∀ (p : Equiv.Perm (Fin n)), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v
+'P30.Orbit.split_of_matrixTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.colour {N : ℕ} {u v : Fin (N + 2)} (G : SimpleGraph (Fin (N + 2))) (e : Fin N ≃ ↑(P30.oldSet u v)) (i : Fin N) :
+  Bool
+'P30.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.missingOld {N : ℕ} {u v : Fin (N + 2)} (G : SimpleGraph (Fin (N + 2))) (e : Fin N ≃ ↑(P30.oldSet u v)) :
+  SimpleGraph (Fin N)
+'P30.missingOld' depends on axioms: [propext, Quot.sound]
+P30.rigid_colour {N : ℕ} {u v : Fin (N + 2)} {G : SimpleGraph (Fin (N + 2))}
+  (hg : ∀ (p : Equiv.Perm (Fin (N + 2))), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v)
+  (e : Fin N ≃ ↑(P30.oldSet u v)) (p : Equiv.Perm (Fin N)) (hp : P30.Preserves (P30.missingOld G e) p)
+  (hc : ∀ (i : Fin N), P30.colour G e (p i) = P30.colour G e i) (i : Fin N) : p i = i
+'P30.rigid_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.orbit_power_le {n f h : ℕ} (hn : 514 ≤ n) (hf : f ≤ n - 3) (hh : 2 * h ≤ n - f) : f ^ (f - 2) * n ^ h ≤ n ^ (n - 4)
+'P30.orbit_power_le' depends on axioms: [propext, Quot.sound]
+P30.center_power_le {n h : ℕ} (hn : 514 ≤ n) (hh : 2 * h ≤ n) : h * n ^ (h - 1) ≤ n ^ (n - 4)
+'P30.center_power_le' depends on axioms: [propext, Quot.sound]
+P30.other_action_lt {N : ℕ} (hN : 512 ≤ N) : (↑N + 2) ^ (N - 2) / ↑N ^ (N - 1) < Real.exp (-2)
+'P30.other_action_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lap_compl_shift {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] :
+  (Matrix.scalar (Fin N)) ↑N - SimpleGraph.lapMatrix ℝ G = SimpleGraph.lapMatrix ℝ Gᶜ + Matrix.of fun x x_1 => 1
+'P30.lap_compl_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lap_shift_posSemidef {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] :
+  ((Matrix.scalar (Fin N)) ↑N - SimpleGraph.lapMatrix ℝ G).PosSemidef
+'P30.lap_shift_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lapEigen_le_card {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (i : Fin N) : P30.lapEigen G i ≤ ↑N
+'P30.lapEigen_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.det_updateRow_ones {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (r : Fin N) :
+  ((A + Matrix.of fun x x_1 => 1).updateRow r fun x => 1).det = (A.updateRow r fun x => 1).det
+'P30.det_updateRow_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lap_row_sum {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (i : Fin N) :
+  ∑ j, SimpleGraph.lapMatrix ℝ G i j = 0
+'P30.lap_row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lap_col_sum {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (j : Fin N) :
+  ∑ i, SimpleGraph.lapMatrix ℝ G i j = 0
+'P30.lap_col_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lap_ones_row_det {n : ℕ} (H : SimpleGraph (Fin (n + 1))) [DecidableRel H.Adj] (r : Fin (n + 1)) :
+  ((SimpleGraph.lapMatrix ℝ H).updateRow r fun x => 1).det =
+    ↑(n + 1) * ((SimpleGraph.lapMatrix ℝ H).submatrix r.succAbove r.succAbove).det
+'P30.lap_ones_row_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lap_add_ones_det {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (r : Fin N) :
+  (SimpleGraph.lapMatrix ℝ G + Matrix.of fun x x_1 => 1).det =
+    ↑N ^ 2 * ((SimpleGraph.lapMatrix ℝ G).submatrix (fun i => ↑i) fun i => ↑i).det
+'P30.lap_add_ones_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lap_shift_eq_compl_minor {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (r : Fin N) :
+  ((Matrix.scalar (Fin N)) ↑N - SimpleGraph.lapMatrix ℝ G).det =
+    ↑N ^ 2 * ((SimpleGraph.lapMatrix ℝ Gᶜ).submatrix (fun i => ↑i) fun i => ↑i).det
+'P30.lap_shift_eq_compl_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lapMinor {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (r : Fin N) : ℝ
+'P30.lapMinor' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.exists_lap_minor_formula {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hN : 0 < N) :
+  ∃ μ,
+    (∀ (i : Fin (N - 1)), 0 ≤ μ i) ∧
+      (∀ (i : Fin (N - 1)), μ i ≤ ↑N) ∧
+        (G.maxDegree ≤ 3 → ∀ (i : Fin (N - 1)), μ i ≤ 6) ∧
+          ∑ i, μ i = 2 * ↑G.edgeFinset.card ∧
+            ∀ (r : Fin N) (s : ℕ), ↑s * P30.lapMinor Gᶜ r / ↑N ^ (N - 1) = ↑s / ↑N * ∏ i, (1 - μ i / ↑N)
+'P30.exists_lap_minor_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.pairData_of_minor {N : ℕ} (G : SimpleGraph (Fin (N + 2))) (F : SimpleGraph (Fin N)) [DecidableRel F.Adj] {a s : ℕ}
+  (r : Fin N) (ha : a ≤ N) (hc : ↑a ≤ 8 ^ P30.upperCut N + ↑N / (↑(P30.upperCut N) + 1))
+  (hm : N - a ≤ F.edgeFinset.card) (hs : s ≤ N) (he : ↑(P30.count G) = ↑s * P30.lapMinor Fᶜ r) : P30.PairData G
+'P30.pairData_of_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.upper_of_minor {N : ℕ} (G : SimpleGraph (Fin (N + 2))) (F : SimpleGraph (Fin N)) [DecidableRel F.Adj] {a s : ℕ}
+  (hN : 512 ≤ N) (r : Fin N) (ha : a ≤ N) (hc : ↑a ≤ 8 ^ P30.upperCut N + ↑N / (↑(P30.upperCut N) + 1))
+  (hm : N - a ≤ F.edgeFinset.card) (hs : s ≤ N) (he : ↑(P30.count G) = ↑s * P30.lapMinor Fᶜ r) :
+  P30.ratio G ≤ Real.exp (-2) + 14 / Real.log ↑N
+'P30.upper_of_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.construction_of_minor {N : ℕ} (G : SimpleGraph (Fin (N + 2))) (F : SimpleGraph (Fin N)) [DecidableRel F.Adj]
+  {u v : Fin (N + 2)} (r : Fin N) (huv : u ≠ v) (hu : P30.Universal G u) (hv : P30.Universal G v)
+  (hmiss : ∀ (x : Fin (N + 2)), x ≠ u → x ≠ v → ∃ y, Gᶜ.Adj x y) (hrig : P30.RigidOld G u v) (hd : F.maxDegree ≤ 3)
+  (hm : F.edgeFinset.card + N / (3 * Nat.log 2 N + 7) = N)
+  (he :
+    (∀ (p : Equiv.Perm (Fin (N + 2))), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v) →
+      ↑(P30.count G) = ↑N * P30.lapMinor Fᶜ r) :
+  P30.Construction N
+'P30.construction_of_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Coloured.Rigid.{u} {V : Type u} (F : SimpleGraph V) (colour : V → Bool) : Prop
+'P30.Coloured.Rigid' depends on axioms: [Quot.sound]
+P30.Coloured.component_unique.{u} {V : Type u} {F : SimpleGraph V} {colour : V → Bool}
+  (hr : P30.Coloured.Rigid F colour) (A B : F.ConnectedComponent) (e : A.toSimpleGraph ≃g B.toSimpleGraph)
+  (hc : ∀ (x : ↥A), colour ↑(e x) = colour ↑x) : A = B
+'P30.Coloured.component_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Coloured.Trees.{u} {V : Type u} (F : SimpleGraph V) : Type u
+'P30.Coloured.Trees' depends on axioms: [propext, Quot.sound]
+P30.Coloured.codes.{u} {V : Type u} {F : SimpleGraph V} {colour : V → Bool} [Finite V]
+  (hr : P30.Coloured.Rigid F colour) :
+  ∃ T, Function.Injective T ∧ ∀ (i : P30.Coloured.Trees F), (T i).size = Nat.card ↥↑i
+'P30.Coloured.codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Coloured.neighbor_card.{u} {V : Type u} {F : SimpleGraph V} (A : F.ConnectedComponent) (v : ↥A) :
+  Nat.card ↑(A.toSimpleGraph.neighborSet v) = Nat.card ↑(F.neighborSet ↑v)
+'P30.Coloured.neighbor_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Coloured.handshaking.{u} {V : Type u} [Fintype V] (G : SimpleGraph V) :
+  ∑ v, Nat.card ↑(G.neighborSet v) = 2 * Nat.card ↑G.edgeSet
+'P30.Coloured.handshaking' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Coloured.vertex_sum.{u} {V : Type u} [Fintype V] (F : SimpleGraph V) [Fintype F.ConnectedComponent] :
+  ∑ C, Nat.card ↥C = Fintype.card V
+'P30.Coloured.vertex_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Coloured.edge_sum.{u} {V : Type u} [Fintype V] (F : SimpleGraph V) [Fintype F.ConnectedComponent] :
+  ∑ C, Nat.card ↑C.toSimpleGraph.edgeSet = Nat.card ↑F.edgeSet
+'P30.Coloured.edge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Coloured.cost.{u} {V : Type u} [Fintype V] (F : SimpleGraph V) [Fintype F.ConnectedComponent] :
+  ∑ i, Nat.card ↥↑i ≤ Fintype.card V ∧ Fintype.card V ≤ Nat.card ↑F.edgeSet + Fintype.card (P30.Coloured.Trees F)
+'P30.Coloured.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Coloured.tree_count.{u} {V : Type u} {F : SimpleGraph V} {colour : V → Bool} [Fintype V]
+  (hr : P30.Coloured.Rigid F colour) (t : ℕ) :
+  Nat.card (P30.Coloured.Trees F) ≤ Fintype.card V ∧
+    Fintype.card V - Nat.card (P30.Coloured.Trees F) ≤ Nat.card ↑F.edgeSet ∧
+      ↑(Nat.card (P30.Coloured.Trees F)) ≤ 8 ^ t + ↑(Fintype.card V) / (↑t + 1)
+'P30.Coloured.tree_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Coloured.component_bound {N : ℕ} (F : SimpleGraph (Fin N)) [Fintype ↑F.edgeSet] (colour : Fin N → Bool)
+  (hr :
+    ∀ (p : Equiv.Perm (Fin N)),
+      (∀ (i j : Fin N), F.Adj (p i) (p j) ↔ F.Adj i j) →
+        (∀ (i : Fin N), colour (p i) = colour i) → ∀ (i : Fin N), p i = i) :
+  ∃ a ≤ N, N - a ≤ F.edgeFinset.card ∧ ↑a ≤ 8 ^ P30.upperCut N + ↑N / (↑(P30.upperCut N) + 1)
+'P30.Coloured.component_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.upperCut (N : ℕ) : ℕ
+'P30.upperCut' does not depend on any axioms
+P30.upperCut_eq_log (N : ℕ) : P30.upperCut N = Nat.log 64 N
+'P30.upperCut_eq_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.upperCut_pos {N : ℕ} (hN : 512 ≤ N) : 1 ≤ P30.upperCut N
+'P30.upperCut_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.upperCut_pow_le_sqrt {N : ℕ} (hN : 512 ≤ N) : 8 ^ P30.upperCut N ≤ √↑N
+'P30.upperCut_pow_le_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.upperCut_log_lt {N : ℕ} (hN : 512 ≤ N) : Real.log ↑N < 6 * Real.log 2 * (↑(P30.upperCut N) + 1)
+'P30.upperCut_log_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.upperCut_count {N a : ℕ} (hN : 512 ≤ N) (ha : ↑a ≤ 8 ^ P30.upperCut N + ↑N / (↑(P30.upperCut N) + 1)) :
+  ↑a ≤ √↑N + 6 * Real.log 2 * ↑N / Real.log ↑N
+'P30.upperCut_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.PlaneForest : Type
+'P30.PlaneForest' does not depend on any axioms
+P30.PlaneForest.size : P30.PlaneForest → ℕ
+'P30.PlaneForest.size' does not depend on any axioms
+P30.PlaneForest.bits : P30.PlaneForest → List Bool
+'P30.PlaneForest.bits' does not depend on any axioms
+P30.PlaneForest.bits_length (f : P30.PlaneForest) : f.bits.length = 3 * f.size
+'P30.PlaneForest.bits_length' depends on axioms: [propext, Quot.sound]
+P30.PlaneForest.read : ℕ → List Bool → Option (P30.PlaneForest × List Bool)
+'P30.PlaneForest.read' depends on axioms: [propext]
+P30.PlaneForest.read_bits (f : P30.PlaneForest) (tail : List Bool) (k : ℕ) (hk : f.size < k) :
+  P30.PlaneForest.read k (f.bits ++ false :: tail) = some (f, tail)
+'P30.PlaneForest.read_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.PlaneTree : Type
+'P30.PlaneTree' does not depend on any axioms
+P30.PlaneTree.size (T : P30.PlaneTree) : ℕ
+'P30.PlaneTree.size' does not depend on any axioms
+P30.PlaneTree.bits (T : P30.PlaneTree) : List Bool
+'P30.PlaneTree.bits' does not depend on any axioms
+P30.PlaneTree.bits_length (T : P30.PlaneTree) : T.bits.length = 3 * (T.size - 1) + 1
+'P30.PlaneTree.bits_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.PlaneTree.decode : List Bool → Option P30.PlaneTree
+'P30.PlaneTree.decode' depends on axioms: [propext]
+P30.PlaneTree.decode_bits (T : P30.PlaneTree) : P30.PlaneTree.decode T.bits = some T
+'P30.PlaneTree.decode_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.PlaneTree.bits_injective : Function.Injective P30.PlaneTree.bits
+'P30.PlaneTree.bits_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.ShortCode (t : ℕ) : Type
+'P30.ShortCode' does not depend on any axioms
+P30.shortCode_card (t : ℕ) : 7 * Fintype.card (P30.ShortCode t) + 2 = 2 * 8 ^ t
+'P30.shortCode_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.shortCode_card_lt (t : ℕ) : Fintype.card (P30.ShortCode t) < 8 ^ t
+'P30.shortCode_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.packCode {t : ℕ} (k : Fin t) (b : List Bool) (h : b.length = 3 * ↑k + 1) : P30.ShortCode t
+'P30.packCode' does not depend on any axioms
+P30.unpack_packCode {t : ℕ} (k : Fin t) (b : List Bool) (h : b.length = 3 * ↑k + 1) :
+  List.ofFn (P30.packCode k b h).snd = b
+'P30.unpack_packCode' depends on axioms: [propext, Quot.sound]
+P30.small_card_lt.{u_1} {ι : Type u_1} [Fintype ι] (t : ℕ) (sz : ι → ℕ) (code : ι → List Bool)
+  (hpos : ∀ (i : ι), 0 < sz i) (hlen : ∀ (i : ι), (code i).length = 3 * (sz i - 1) + 1)
+  (hinj : Function.Injective code) : Fintype.card { i // sz i ≤ t } < 8 ^ t
+'P30.small_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.component_card_le.{u_1} {ι : Type u_1} [Fintype ι] {N : ℕ} (sz : ι → ℕ) (hpos : ∀ (i : ι), 0 < sz i)
+  (hsum : ∑ i, sz i ≤ N) : Fintype.card ι ≤ N
+'P30.component_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.large_card_le.{u_1} {ι : Type u_1} [Fintype ι] {N : ℕ} (t : ℕ) (sz : ι → ℕ) (hsum : ∑ i, sz i ≤ N) :
+  Fintype.card { i // ¬sz i ≤ t } * (t + 1) ≤ N
+'P30.large_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.encoded_card_le.{u_1} {ι : Type u_1} [Fintype ι] {N : ℕ} (t : ℕ) (sz : ι → ℕ) (code : ι → List Bool)
+  (hpos : ∀ (i : ι), 0 < sz i) (hlen : ∀ (i : ι), (code i).length = 3 * (sz i - 1) + 1) (hinj : Function.Injective code)
+  (hsum : ∑ i, sz i ≤ N) : ↑(Fintype.card ι) ≤ 8 ^ t + ↑N / (↑t + 1)
+'P30.encoded_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.encoded_count.{u_1} {ι : Type u_1} [Fintype ι] {N : ℕ} (hN : 512 ≤ N) (sz : ι → ℕ) (code : ι → List Bool)
+  (hpos : ∀ (i : ι), 0 < sz i) (hlen : ∀ (i : ι), (code i).length = 3 * (sz i - 1) + 1) (hinj : Function.Injective code)
+  (hsum : ∑ i, sz i ≤ N) : ↑(Fintype.card ι) ≤ √↑N + 6 * Real.log 2 * ↑N / Real.log ↑N
+'P30.encoded_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.planeTree_count.{u_1} {ι : Type u_1} [Fintype ι] {N : ℕ} (hN : 512 ≤ N) (T : ι → P30.PlaneTree)
+  (hinj : Function.Injective T) (hsum : ∑ i, (T i).size ≤ N) :
+  ↑(Fintype.card ι) ≤ √↑N + 6 * Real.log 2 * ↑N / Real.log ↑N
+'P30.planeTree_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.disj {I : Type} {V : I → Type} (G : (i : I) → SimpleGraph (V i)) : SimpleGraph ((i : I) × V i)
+'P30.Forest.disj' does not depend on any axioms
+P30.Forest.same {I : Type} {V : I → Type} (G : (i : I) → SimpleGraph (V i)) {i : I} {a b : V i} :
+  (P30.Forest.disj G).Adj ⟨i, a⟩ ⟨i, b⟩ ↔ (G i).Adj a b
+'P30.Forest.same' does not depend on any axioms
+P30.Forest.adj_index {I : Type} {V : I → Type} (G : (i : I) → SimpleGraph (V i)) {a b : Sigma V}
+  (h : (P30.Forest.disj G).Adj a b) : a.fst = b.fst
+'P30.Forest.adj_index' does not depend on any axioms
+P30.Forest.reach_index {I : Type} {V : I → Type} (G : (i : I) → SimpleGraph (V i)) {a b : Sigma V}
+  (h : (P30.Forest.disj G).Reachable a b) : a.fst = b.fst
+'P30.Forest.reach_index' depends on axioms: [propext]
+P30.Forest.inc {I : Type} {V : I → Type} (G : (i : I) → SimpleGraph (V i)) (i : I) : G i →g P30.Forest.disj G
+'P30.Forest.inc' does not depend on any axioms
+P30.Forest.reach {I : Type} {V : I → Type} (G : (i : I) → SimpleGraph (V i)) (hc : ∀ (i : I), (G i).Connected) (i : I)
+  (a b : V i) : (P30.Forest.disj G).Reachable ⟨i, a⟩ ⟨i, b⟩
+'P30.Forest.reach' does not depend on any axioms
+P30.Forest.block_iso {I : Type} {V : I → Type} (G : (i : I) → SimpleGraph (V i)) (hc : ∀ (i : I), (G i).Connected)
+  (e : P30.Forest.disj G ≃g P30.Forest.disj G) {i j : I} {a : V i} {b : V j} (hab : e ⟨i, a⟩ = ⟨j, b⟩) :
+  ∃ f, ∀ (u : V i), e ⟨i, u⟩ = ⟨j, f u⟩
+'P30.Forest.block_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.disj_fixed {I : Type} {V : I → Type} (G : (i : I) → SimpleGraph (V i)) (hc : ∀ (i : I), (G i).Connected)
+  (sep : ∀ (i j : I) (a : G i ≃g G j), i = j) (fix : ∀ (i : I) (f : G i ≃g G i) (u : V i), f u = u)
+  (e : P30.Forest.disj G ≃g P30.Forest.disj G) (v : Sigma V) : e v = v
+'P30.Forest.disj_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.local_delete {I : Type} {V : I → Type} (G : (i : I) → SimpleGraph (V i)) {i : I} (a b : V i) (z : Sigma V)
+  (hz : ((P30.Forest.disj G).deleteEdges {s(⟨i, a⟩, ⟨i, b⟩)}).Reachable ⟨i, a⟩ z) :
+  ∃ w, z = ⟨i, w⟩ ∧ ((G i).deleteEdges {s(a, b)}).Reachable a w
+'P30.Forest.local_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.disj_acyclic {I : Type} {V : I → Type} (G : (i : I) → SimpleGraph (V i)) (ha : ∀ (i : I), (G i).IsAcyclic) :
+  (P30.Forest.disj G).IsAcyclic
+'P30.Forest.disj_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.neighbor_card {I : Type} {V : I → Type} (G : (i : I) → SimpleGraph (V i)) (i : I) (a : V i) :
+  Nat.card ↑((P30.Forest.disj G).neighborSet ⟨i, a⟩) = Nat.card ↑((G i).neighborSet a)
+'P30.Forest.neighbor_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.sum_neighbor_card {α : Type} [Fintype α] (H : SimpleGraph α) :
+  ∑ a, Nat.card ↑(H.neighborSet a) = 2 * Nat.card ↑H.edgeSet
+'P30.Forest.sum_neighbor_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.disj_edges {I : Type} {V : I → Type} (G : (i : I) → SimpleGraph (V i)) [Fintype I]
+  [(i : I) → Fintype (V i)] : Nat.card ↑(P30.Forest.disj G).edgeSet = ∑ i, Nat.card ↑(G i).edgeSet
+'P30.Forest.disj_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.disj_components {I : Type} {V : I → Type} (G : (i : I) → SimpleGraph (V i))
+  (hc : ∀ (i : I), (G i).Connected) : Nat.card (P30.Forest.disj G).ConnectedComponent = Nat.card I
+'P30.Forest.disj_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.disj_compl_connected {I : Type} {V : I → Type} (G : (i : I) → SimpleGraph (V i)) [Nontrivial I]
+  (hc : ∀ (i : I), (G i).Connected) : (P30.Forest.disj G)ᶜ.Connected
+'P30.Forest.disj_compl_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.Good {α : Type} (F : SimpleGraph α) (N q : ℕ) : Prop
+'P30.Forest.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.Good.no_isolates {α : Type} {F : SimpleGraph α} {N q : ℕ} (h : P30.Forest.Good F N q) (v : α) :
+  ∃ w, F.Adj v w
+'P30.Forest.Good.no_isolates' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.Good.degree {α : Type} {F : SimpleGraph α} {N q : ℕ} (h : P30.Forest.Good F N q) (v : α)
+  [Fintype ↑(F.neighborSet v)] : 1 ≤ F.degree v ∧ F.degree v ≤ 3
+'P30.Forest.Good.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.Good.rigid {α : Type} {F : SimpleGraph α} {N q : ℕ} (h : P30.Forest.Good F N q) (e : F ≃g F) :
+  e = SimpleGraph.Iso.refl
+'P30.Forest.Good.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.Good.transfer {α β : Type} {F : SimpleGraph α} {H : SimpleGraph β} {N q : ℕ} (h : P30.Forest.Good F N q)
+  (e : F ≃g H) : P30.Forest.Good H N q
+'P30.Forest.Good.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.extra {q : ℕ} (last : Fin q) (r : ℕ) (i : Fin q) : ℕ
+'P30.Forest.extra' does not depend on any axioms
+P30.Forest.blocks {k q : ℕ} (code : Fin q ↪ Fin k → Bool) (last : Fin q) (r : ℕ) (i : Fin q) :
+  SimpleGraph (P30.Spine.Vertex k (P30.Forest.extra last r i))
+'P30.Forest.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.assembly {N k b q r : ℕ} (h : P30.BlockBounds N k b q r) (code : Fin q ↪ Fin k → Bool) (last : Fin q) :
+  P30.Forest.Good (P30.Forest.disj (P30.Forest.blocks code last r)) N q
+'P30.Forest.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.assemble_fin {N k b q r : ℕ} (h : P30.BlockBounds N k b q r) : ∃ F, P30.Forest.Good F N q
+'P30.Forest.assemble_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Forest.exists_forest (N : ℕ) (hN : 512 ≤ N) : ∃ F, P30.Forest.Good F N (N / (3 * Nat.log 2 N + 7))
+'P30.Forest.exists_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.signed_pivot {N n : ℕ} (u : Fin n → Fin N) (hu : Function.Injective u) (e : Sym2 (Fin N))
+  (h : ∑ i, P30.signedInc (u i) e ≠ 0) :
+  ∃ j, P30.signedInc (u j) e ^ 2 = 1 ∧ ∀ (i : Fin n), i ≠ j → P30.signedInc (u i) e = 0
+'P30.signed_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.signed_minor_square {N n : ℕ} (u : Fin n → Fin N) (hu : Function.Injective u) (e : Fin n → Sym2 (Fin N)) :
+  have A := Matrix.of fun i j => P30.signedInc (u i) (e j);
+  A.det = 0 ∨ A.det ^ 2 = 1
+'P30.signed_minor_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.rooted_gram_zero_one {N : ℕ} (r : Fin N) (S : Finset (Sym2 (Fin N))) (hS : S.card = Fintype.card { i // i ≠ r }) :
+  (P30.colGram (P30.rootedInc r) S).det = 0 ∨ (P30.colGram (P30.rootedInc r) S).det = 1
+'P30.rooted_gram_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.all_components : P30.ComponentBound
+'P30.all_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.explicit_bound (N : ℕ) (hN : 512 ≤ N) :
+  Real.exp (-2) / (8 * Real.log ↑N) ≤ ↑(P30.M (N + 2)) / ↑N ^ (N - 1) - Real.exp (-2) ∧
+    ↑(P30.M (N + 2)) / ↑N ^ (N - 1) - Real.exp (-2) ≤ 14 / Real.log ↑N
+'P30.explicit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.logarithmic_correction :
+  ∃ c C,
+    0 < c ∧
+      c ≤ C ∧
+        ∃ N₀,
+          3 ≤ N₀ ∧
+            ∀ (N : ℕ),
+              N₀ ≤ N →
+                c / Real.log ↑N ≤ ↑(P30.M (N + 2)) / ↑N ^ (N - 1) - Real.exp (-2) ∧
+                  ↑(P30.M (N + 2)) / ↑N ^ (N - 1) - Real.exp (-2) ≤ C / Real.log ↑N
+'P30.logarithmic_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.oldSet {n : ℕ} (u v : Fin n) : Set (Fin n)
+'P30.oldSet' does not depend on any axioms
+P30.Leaves {n : ℕ} (T : SimpleGraph (Fin n)) (u v w : Fin n) : Prop
+'P30.Leaves' does not depend on any axioms
+P30.retract {n : ℕ} {u v : Fin n} (w : ↑(P30.oldSet u v)) (x : Fin n) : ↑(P30.oldSet u v)
+'P30.retract' does not depend on any axioms
+P30.retract_old {n : ℕ} {u v : Fin n} {w : ↑(P30.oldSet u v)} (x : ↑(P30.oldSet u v)) : P30.retract w ↑x = x
+'P30.retract_old' depends on axioms: [propext]
+P30.old_connected {n : ℕ} {T : SimpleGraph (Fin n)} {u v : Fin n} {w : ↑(P30.oldSet u v)} (h : P30.Leaves T u v ↑w)
+  (hc : T.Connected) : (SimpleGraph.induce (P30.oldSet u v) T).Connected
+'P30.old_connected' depends on axioms: [propext, Quot.sound]
+P30.tree_of_old {n : ℕ} {T : SimpleGraph (Fin n)} {u v : Fin n} {w : ↑(P30.oldSet u v)} (h : P30.Leaves T u v ↑w)
+  (ht : (SimpleGraph.induce (P30.oldSet u v) T).IsTree) : T.IsTree
+'P30.tree_of_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.attach {n : ℕ} {u v : Fin n} (w : ↑(P30.oldSet u v)) (H : SimpleGraph ↑(P30.oldSet u v)) : SimpleGraph (Fin n)
+'P30.attach' does not depend on any axioms
+P30.attach_leaves {n : ℕ} {u v : Fin n} (w : ↑(P30.oldSet u v)) (H : SimpleGraph ↑(P30.oldSet u v)) :
+  P30.Leaves (P30.attach w H) u v ↑w
+'P30.attach_leaves' does not depend on any axioms
+P30.restrict_attach {n : ℕ} {u v : Fin n} (w : ↑(P30.oldSet u v)) (H : SimpleGraph ↑(P30.oldSet u v)) :
+  SimpleGraph.induce (P30.oldSet u v) (P30.attach w H) = H
+'P30.restrict_attach' depends on axioms: [propext, Quot.sound]
+P30.attach_restrict {n : ℕ} {T : SimpleGraph (Fin n)} {u v : Fin n} {w : ↑(P30.oldSet u v)} (h : P30.Leaves T u v ↑w) :
+  P30.attach w (SimpleGraph.induce (P30.oldSet u v) T) = T
+'P30.attach_restrict' depends on axioms: [propext, Quot.sound]
+P30.attach_swap {n : ℕ} {u v : Fin n} (w : ↑(P30.oldSet u v)) (H : SimpleGraph ↑(P30.oldSet u v)) :
+  P30.Preserves (P30.attach w H) (Equiv.swap u v)
+'P30.attach_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Shared {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n) : Type
+'P30.Shared' does not depend on any axioms
+P30.Spanning {V : Type} (H : SimpleGraph V) : Type
+'P30.Spanning' does not depend on any axioms
+P30.extendTree {n : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n}
+  (hg : ∀ (p : Equiv.Perm (Fin n)), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v)
+  (z : P30.Shared G u v × P30.Spanning (SimpleGraph.induce (P30.oldSet u v) G)) : { T // P30.FixedTree G T }
+'P30.extendTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.extend_bijective {n : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n} (hne : u ≠ v) (old : ∃ x, x ≠ u ∧ x ≠ v)
+  (hg : ∀ (p : Equiv.Perm (Fin n)), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v) :
+  Function.Bijective (P30.extendTree hg)
+'P30.extend_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.count_pair {n : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n} (hne : u ≠ v) (old : ∃ x, x ≠ u ∧ x ≠ v)
+  (hg : ∀ (p : Equiv.Perm (Fin n)), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v) :
+  P30.count G = Nat.card (P30.Shared G u v) * Nat.card (P30.Spanning (SimpleGraph.induce (P30.oldSet u v) G))
+'P30.count_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lower_log_factor {x : ℝ} (hx : 0 ≤ x) (hx' : x ≤ 1 / 2) : -x - x ^ 2 ≤ Real.log (1 - x)
+'P30.lower_log_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lower_log_spectrum.{u_1} {ι : Type u_1} [Fintype ι] {n q : ℝ} (hn : 12 ≤ n) (hq : 0 ≤ q) (μ : ι → ℝ)
+  (hμ : ∀ (i : ι), 0 ≤ μ i) (h6 : ∀ (i : ι), μ i ≤ 6) (hs : ∑ i, μ i = 2 * (n - q)) :
+  -2 + 2 * q / n - 12 / n ≤ Real.log (∏ i, (1 - μ i / n))
+'P30.lower_log_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lower_log_margin {n b q : ℝ} (hn : 0 < n) (hb : 0 < b) (h14 : 14 * b ≤ n) (hlog : b ≤ 8 * Real.log n)
+  (hq : n / b - 1 ≤ q) : -2 + 1 / (8 * Real.log n) ≤ -2 + 2 * q / n - 12 / n
+'P30.lower_log_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lower_product {N b q : ℕ} (hN : 512 ≤ N) (hb : 1 ≤ b) (h14 : 14 * b ≤ N) (hlog : ↑b ≤ 8 * Real.log ↑N)
+  (hq : ↑N / ↑b - 1 ≤ ↑q) (μ : Fin (N - 1) → ℝ) (hμ : ∀ (i : Fin (N - 1)), 0 ≤ μ i) (h6 : ∀ (i : Fin (N - 1)), μ i ≤ 6)
+  (hs : ∑ i, μ i = 2 * (↑N - ↑q)) : Real.exp (-2) + Real.exp (-2) / (8 * Real.log ↑N) ≤ ∏ i, (1 - μ i / ↑N)
+'P30.lower_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.rooted_gram_det {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (r : Fin N) :
+  (P30.colGram (P30.rootedInc r) G.edgeFinset).det = P30.lapMinor G r
+'P30.rooted_gram_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.edgeFinset_from_subset {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (S : Finset (Sym2 (Fin N)))
+  (hs : S ⊆ G.edgeFinset) [Fintype ↑(SimpleGraph.fromEdgeSet ↑S).edgeSet] : (SimpleGraph.fromEdgeSet ↑S).edgeFinset = S
+'P30.edgeFinset_from_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.tree_iff_gram_ne_zero {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (r : Fin N)
+  (hc : G.edgeFinset.card = Fintype.card { i // i ≠ r }) :
+  G.IsTree ↔ (P30.colGram (P30.rootedInc r) G.edgeFinset).det ≠ 0
+'P30.tree_iff_gram_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lapMinor_eq_card_trees {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (r : Fin N) :
+  P30.lapMinor G r = ↑(Nat.card { T // T ≤ G ∧ T.IsTree })
+'P30.lapMinor_eq_card_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lap_restrict_kernel {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (r : Fin N) (x : Fin N → ℝ)
+  (hr : x r = 0) :
+  (((SimpleGraph.lapMatrix ℝ G).submatrix (fun i => ↑i) fun i => ↑i).mulVec fun i => x ↑i) = 0 ↔
+    (SimpleGraph.lapMatrix ℝ G).mulVec x = 0
+'P30.lap_restrict_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lapMinor_ne_zero_of_connected {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (r : Fin N)
+  (hg : G.Connected) : P30.lapMinor G r ≠ 0
+'P30.lapMinor_ne_zero_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.connected_of_lapMinor_ne_zero {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (r : Fin N)
+  (hne : P30.lapMinor G r ≠ 0) : G.Connected
+'P30.connected_of_lapMinor_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.Fixed.{u_1, u_2} (Γ : Type u_1) (V : Type u_2) [Group Γ] [MulAction Γ V] : Type u_2
+'P30.Orbit.Fixed' does not depend on any axioms
+P30.Orbit.Q.{u_1, u_2} (Γ : Type u_1) (V : Type u_2) [Group Γ] [MulAction Γ V] : Type u_2
+'P30.Orbit.Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.Moving.{u_1, u_2} (Γ : Type u_1) (V : Type u_2) [Group Γ] [MulAction Γ V] : Type u_2
+'P30.Orbit.Moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.Equivariant.{u_1, u_2} (Γ : Type u_1) (V : Type u_2) [Group Γ] [MulAction Γ V] (p : V → V) : Prop
+'P30.Orbit.Equivariant' does not depend on any axioms
+P30.Orbit.Invariant.{u_1, u_2} (Γ : Type u_1) (V : Type u_2) [Group Γ] [MulAction Γ V] (T : SimpleGraph V) : Prop
+'P30.Orbit.Invariant' does not depend on any axioms
+P30.Orbit.eq_of_reps.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {p q : V → V}
+  (hp : P30.Orbit.Equivariant Γ V p) (hq : P30.Orbit.Equivariant Γ V q)
+  (h : ∀ (a : P30.Orbit.Q Γ V), p (Quotient.out a) = q (Quotient.out a)) : p = q
+'P30.Orbit.eq_of_reps' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.eq_of_moving_reps.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {p q : V → V}
+  (hp : P30.Orbit.Equivariant Γ V p) (hq : P30.Orbit.Equivariant Γ V q)
+  (h : ∀ (a : P30.Orbit.Moving Γ V), p (Quotient.out ↑a) = q (Quotient.out ↑a)) {x : V}
+  (hx : x ∉ MulAction.fixedPoints Γ V) : p x = q x
+'P30.Orbit.eq_of_moving_reps' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.fixed_image.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {p : V → V}
+  (hp : P30.Orbit.Equivariant Γ V p) {x : V} (hx : x ∈ MulAction.fixedPoints Γ V) : p x ∈ MulAction.fixedPoints Γ V
+'P30.Orbit.fixed_image' does not depend on any axioms
+P30.Orbit.orbit_split.{u_3, u_4} (Γ : Type u_3) (V : Type u_4) [Group Γ] [MulAction Γ V] [Finite V] :
+  Nat.card (P30.Orbit.Fixed Γ V) + 2 * Nat.card (P30.Orbit.Moving Γ V) ≤ Nat.card V
+'P30.Orbit.orbit_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.moving_le.{u_3, u_4} (Γ : Type u_3) (V : Type u_4) [Group Γ] [MulAction Γ V] [Finite V] :
+  2 * Nat.card (P30.Orbit.Moving Γ V) ≤ Nat.card V - Nat.card (P30.Orbit.Fixed Γ V)
+'P30.Orbit.moving_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.route.{u_2} {V : Type u_2} {T : SimpleGraph V} (ht : T.IsTree) (r x : V) : T.Walk r x
+'P30.Orbit.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.route_path.{u_2} {V : Type u_2} {T : SimpleGraph V} (ht : T.IsTree) (r x : V) :
+  (P30.Orbit.route ht r x).IsPath
+'P30.Orbit.route_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.parent.{u_2} {V : Type u_2} {T : SimpleGraph V} (ht : T.IsTree) (r x : V) : V
+'P30.Orbit.parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.parent_adj.{u_2} {V : Type u_2} {T : SimpleGraph V} (ht : T.IsTree) {r x : V} (hx : x ≠ r) :
+  T.Adj x (P30.Orbit.parent ht r x)
+'P30.Orbit.parent_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.parent_of_adj.{u_2} {V : Type u_2} {T : SimpleGraph V} (ht : T.IsTree) (r : V) {x y : V} (h : T.Adj x y) :
+  P30.Orbit.parent ht r x = y ∨ P30.Orbit.parent ht r y = x
+'P30.Orbit.parent_of_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.actHom.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {T : SimpleGraph V}
+  (h : P30.Orbit.Invariant Γ V T) (g : Γ) : T →g T
+'P30.Orbit.actHom' does not depend on any axioms
+P30.Orbit.route_map.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {T : SimpleGraph V}
+  (ht : T.IsTree) (h : P30.Orbit.Invariant Γ V T) (g : Γ) (r x : V) {r' x' : V} (hr : g • r = r') (hx : g • x = x') :
+  (SimpleGraph.Walk.map (P30.Orbit.actHom h g) (P30.Orbit.route ht r x)).copy hr hx = P30.Orbit.route ht r' x'
+'P30.Orbit.route_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.parent_map.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {T : SimpleGraph V}
+  (ht : T.IsTree) (h : P30.Orbit.Invariant Γ V T) (g : Γ) (r x : V) :
+  P30.Orbit.parent ht (g • r) (g • x) = g • P30.Orbit.parent ht r x
+'P30.Orbit.parent_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.parent_eqvt.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {T : SimpleGraph V}
+  (ht : T.IsTree) (h : P30.Orbit.Invariant Γ V T) (r : P30.Orbit.Fixed Γ V) :
+  P30.Orbit.Equivariant Γ V (P30.Orbit.parent ht ↑r)
+'P30.Orbit.parent_eqvt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.route_fixed.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {T : SimpleGraph V}
+  (ht : T.IsTree) (h : P30.Orbit.Invariant Γ V T) (r x : P30.Orbit.Fixed Γ V) (v : V) :
+  v ∈ (P30.Orbit.route ht ↑r ↑x).support → v ∈ MulAction.fixedPoints Γ V
+'P30.Orbit.route_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.fixed_tree.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {T : SimpleGraph V}
+  (ht : T.IsTree) (h : P30.Orbit.Invariant Γ V T) (r : P30.Orbit.Fixed Γ V) :
+  (SimpleGraph.induce (MulAction.fixedPoints Γ V) T).IsTree
+'P30.Orbit.fixed_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.recover_le.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {T U : SimpleGraph V}
+  (ht : T.IsTree) (hu : U.IsTree) (it : P30.Orbit.Invariant Γ V T) (iu : P30.Orbit.Invariant Γ V U)
+  (r : P30.Orbit.Fixed Γ V)
+  (hf : SimpleGraph.induce (MulAction.fixedPoints Γ V) T = SimpleGraph.induce (MulAction.fixedPoints Γ V) U)
+  (hp :
+    ∀ (a : P30.Orbit.Moving Γ V),
+      P30.Orbit.parent ht (↑r) (Quotient.out ↑a) = P30.Orbit.parent hu (↑r) (Quotient.out ↑a)) :
+  T ≤ U
+'P30.Orbit.recover_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.TreeSpace.{u_3} (W : Type u_3) : Type u_3
+'P30.Orbit.TreeSpace' does not depend on any axioms
+P30.Orbit.rooted_count.{u_1, u_2, u_3} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {ι : Type u_3} [Finite V]
+  (A : ι → SimpleGraph V) (hi : Function.Injective A) (ht : ∀ (i : ι), (A i).IsTree)
+  (ha : ∀ (i : ι), P30.Orbit.Invariant Γ V (A i)) (r : P30.Orbit.Fixed Γ V) :
+  Nat.card ι ≤ Nat.card (P30.Orbit.TreeSpace (P30.Orbit.Fixed Γ V)) * Nat.card V ^ Nat.card (P30.Orbit.Moving Γ V)
+'P30.Orbit.rooted_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.tree_count_one.{u_4} {W : Type u_4} [Finite W] (h : Nat.card W ≤ 1) : Nat.card (P30.Orbit.TreeSpace W) ≤ 1
+'P30.Orbit.tree_count_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.orbit_power {n f h : ℕ} (hn : 8 ≤ n) (hf : f + 3 ≤ n) (hs : f + 2 * h ≤ n) : f ^ (f - 2) * n ^ h ≤ n ^ (n - 4)
+'P30.Orbit.orbit_power' depends on axioms: [propext, Quot.sound]
+P30.Orbit.rooted_bound.{u_1, u_2, u_3} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {ι : Type u_3} [Finite V]
+  (A : ι → SimpleGraph V) (hi : Function.Injective A) (ht : ∀ (i : ι), (A i).IsTree)
+  (ha : ∀ (i : ι), P30.Orbit.Invariant Γ V (A i)) (r : P30.Orbit.Fixed Γ V) (hn : 8 ≤ Nat.card V)
+  (hf : Nat.card (P30.Orbit.Fixed Γ V) + 3 ≤ Nat.card V)
+  (hc :
+    2 ≤ Nat.card (P30.Orbit.Fixed Γ V) →
+      Nat.card (P30.Orbit.TreeSpace (P30.Orbit.Fixed Γ V)) ≤
+        Nat.card (P30.Orbit.Fixed Γ V) ^ (Nat.card (P30.Orbit.Fixed Γ V) - 2)) :
+  Nat.card ι ≤ Nat.card V ^ (Nat.card V - 4)
+'P30.Orbit.rooted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.Stable.{u_2, u_4} {V : Type u_2} {T : SimpleGraph V} (Γ : Type u_4) [Group Γ] [MulAction Γ V] (ht : T.IsTree)
+  (S : Set V) : Prop
+'P30.Orbit.Stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.trim.{u_2} {V : Type u_2} (T : SimpleGraph V) (S : Set V) : Set V
+'P30.Orbit.trim' does not depend on any axioms
+P30.Orbit.internal_mem_trim.{u_2} {V : Type u_2} {T : SimpleGraph V} {x y z : V} {S : Set V} {p : T.Walk x y}
+  (hp : p.IsPath) (hs : ∀ v ∈ p.support, v ∈ S) (hz : z ∈ p.support) (hx : x ≠ z) (hy : y ≠ z) : z ∈ P30.Orbit.trim T S
+'P30.Orbit.internal_mem_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.trim_stable.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {T : SimpleGraph V}
+  {ht : T.IsTree} (ha : P30.Orbit.Invariant Γ V T) {S : Set V} (hs : P30.Orbit.Stable Γ ht S)
+  (hne : (P30.Orbit.trim T S).Nonempty) : P30.Orbit.Stable Γ ht (P30.Orbit.trim T S)
+'P30.Orbit.trim_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.stable_tree.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {T : SimpleGraph V}
+  {ht : T.IsTree} {S : Set V} (hs : P30.Orbit.Stable Γ ht S) : (SimpleGraph.induce S T).IsTree
+'P30.Orbit.stable_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.trim_proper.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {T : SimpleGraph V} [Finite V]
+  {ht : T.IsTree} {S : Set V} (hs : P30.Orbit.Stable Γ ht S) [Nontrivial ↑S] : P30.Orbit.trim T S ⊂ S
+'P30.Orbit.trim_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.adj_of_trim_empty.{u_2} {V : Type u_2} {T : SimpleGraph V} {x y : V} {S : Set V} (p : T.Walk x y)
+  (hp : p.IsPath) (hs : ∀ v ∈ p.support, v ∈ S) (he : ¬(P30.Orbit.trim T S).Nonempty) (h : x ≠ y) : T.Adj x y
+'P30.Orbit.adj_of_trim_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.invariant_edge.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {T : SimpleGraph V}
+  [Finite V] (ht : T.IsTree) (ha : P30.Orbit.Invariant Γ V T) (hf : ∀ (x : V), x ∉ MulAction.fixedPoints Γ V) :
+  ∃ r s, T.Adj r s ∧ ∀ (g : Γ), g • r = r ∧ g • s = s ∨ g • r = s ∧ g • s = r
+'P30.Orbit.invariant_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.parent_reverse.{u_2} {V : Type u_2} {T : SimpleGraph V} (ht : T.IsTree) (r x : V) :
+  P30.Orbit.parent ht r x = (P30.Orbit.route ht x r).snd
+'P30.Orbit.parent_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.parent_change_aux.{u_2} {V : Type u_2} {T : SimpleGraph V} (ht : T.IsTree) {r s x : V} (ha : T.Adj r s)
+  (hx : x ≠ r) (he : r ∈ (P30.Orbit.route ht x s).support) : P30.Orbit.parent ht r x = P30.Orbit.parent ht s x
+'P30.Orbit.parent_change_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.parent_change.{u_2} {V : Type u_2} {T : SimpleGraph V} (ht : T.IsTree) {r s x : V} (ha : T.Adj r s)
+  (hr : x ≠ r) (hs : x ≠ s) : P30.Orbit.parent ht r x = P30.Orbit.parent ht s x
+'P30.Orbit.parent_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.parent_root.{u_2} {V : Type u_2} {T : SimpleGraph V} (ht : T.IsTree) (r : V) : P30.Orbit.parent ht r r = r
+'P30.Orbit.parent_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.parent_adj_root.{u_2} {V : Type u_2} {T : SimpleGraph V} (ht : T.IsTree) {r s : V} (h : T.Adj r s) :
+  P30.Orbit.parent ht r s = r
+'P30.Orbit.parent_adj_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.Central.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] (T : SimpleGraph V)
+  (q : P30.Orbit.Moving Γ V) : Prop
+'P30.Orbit.Central' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.central_exists.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {T : SimpleGraph V}
+  [Finite V] (ht : T.IsTree) (ha : P30.Orbit.Invariant Γ V T) (hf : ∀ (x : V), x ∉ MulAction.fixedPoints Γ V) :
+  ∃ q, P30.Orbit.Central T q
+'P30.Orbit.central_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.central_parent_eq.{u_1, u_2} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {T U : SimpleGraph V}
+  (ht : T.IsTree) (hu : U.IsTree) (it : P30.Orbit.Invariant Γ V T) (iu : P30.Orbit.Invariant Γ V U)
+  (hf : ∀ (x : V), x ∉ MulAction.fixedPoints Γ V) (q : P30.Orbit.Moving Γ V) (ct : P30.Orbit.Central T q)
+  (cu : P30.Orbit.Central U q)
+  (hp :
+    ∀ (a : P30.Orbit.Moving Γ V),
+      a ≠ q →
+        P30.Orbit.parent ht (Quotient.out ↑q) (Quotient.out ↑a) =
+          P30.Orbit.parent hu (Quotient.out ↑q) (Quotient.out ↑a)) :
+  P30.Orbit.parent ht (Quotient.out ↑q) = P30.Orbit.parent hu (Quotient.out ↑q)
+'P30.Orbit.central_parent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.tree_eq_of_parent_eq.{u_2} {V : Type u_2} {T U : SimpleGraph V} (ht : T.IsTree) (hu : U.IsTree) {r : V}
+  (he : P30.Orbit.parent ht r = P30.Orbit.parent hu r) : T = U
+'P30.Orbit.tree_eq_of_parent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.EdgeCode.{u_4, u_5} (J : Type u_4) (W : Type u_5) : Type (max u_4 u_4 u_5)
+'P30.Orbit.EdgeCode' does not depend on any axioms
+P30.Orbit.edgeCode_card.{u_4, u_5} (J : Type u_4) (W : Type u_5) [Finite J] [Finite W] :
+  Nat.card (P30.Orbit.EdgeCode J W) = Nat.card J * Nat.card W ^ (Nat.card J - 1)
+'P30.Orbit.edgeCode_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.centre_count.{u_1, u_2, u_3} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {ι : Type u_3} [Finite V]
+  (A : ι → SimpleGraph V) (hi : Function.Injective A) (ht : ∀ (i : ι), (A i).IsTree)
+  (ha : ∀ (i : ι), P30.Orbit.Invariant Γ V (A i)) (hf : ∀ (x : V), x ∉ MulAction.fixedPoints Γ V) :
+  Nat.card ι ≤ Nat.card (P30.Orbit.Moving Γ V) * Nat.card V ^ (Nat.card (P30.Orbit.Moving Γ V) - 1)
+'P30.Orbit.centre_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.unrooted_power {n h : ℕ} (hs : 2 * h ≤ n) : h * n ^ (h - 1) ≤ n ^ h
+'P30.Orbit.unrooted_power' depends on axioms: [propext, Quot.sound]
+P30.Orbit.invariant_count.{u_1, u_2, u_3} {Γ : Type u_1} {V : Type u_2} [Group Γ] [MulAction Γ V] {ι : Type u_3}
+  [Finite V] (A : ι → SimpleGraph V) (hi : Function.Injective A) (ht : ∀ (i : ι), (A i).IsTree)
+  (ha : ∀ (i : ι), P30.Orbit.Invariant Γ V (A i))
+  (hc :
+    2 ≤ Nat.card (P30.Orbit.Fixed Γ V) →
+      Nat.card (P30.Orbit.TreeSpace (P30.Orbit.Fixed Γ V)) ≤
+        Nat.card (P30.Orbit.Fixed Γ V) ^ (Nat.card (P30.Orbit.Fixed Γ V) - 2)) :
+  Nat.card ι ≤
+    Nat.card (P30.Orbit.Fixed Γ V) ^ (Nat.card (P30.Orbit.Fixed Γ V) - 2) * Nat.card V ^ Nat.card (P30.Orbit.Moving Γ V)
+'P30.Orbit.invariant_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.aut {n : ℕ} (G : SimpleGraph (Fin n)) : Subgroup (Equiv.Perm (Fin n))
+'P30.Orbit.aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.F {n : ℕ} (G : SimpleGraph (Fin n)) : Type
+'P30.Orbit.F' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.H {n : ℕ} (G : SimpleGraph (Fin n)) : Type
+'P30.Orbit.H' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.fixed_iff {n : ℕ} (G : SimpleGraph (Fin n)) (x : Fin n) :
+  x ∈ MulAction.fixedPoints (↥(P30.Orbit.aut G)) (Fin n) ↔ ∀ (p : Equiv.Perm (Fin n)), P30.Preserves G p → p x = x
+'P30.Orbit.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.fixedTree_count {n : ℕ} (G : SimpleGraph (Fin n))
+  (hc :
+    2 ≤ Nat.card (P30.Orbit.F G) →
+      Nat.card (P30.Orbit.TreeSpace (P30.Orbit.F G)) ≤ Nat.card (P30.Orbit.F G) ^ (Nat.card (P30.Orbit.F G) - 2)) :
+  P30.count G ≤ Nat.card (P30.Orbit.F G) ^ (Nat.card (P30.Orbit.F G) - 2) * n ^ Nat.card (P30.Orbit.H G)
+'P30.Orbit.fixedTree_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.swap_of_few_moved {n : ℕ} (G : SimpleGraph (Fin n)) (hg : P30.Eligible G)
+  (hf : n - Nat.card (P30.Orbit.F G) ≤ 2) :
+  ∃ u v, u ≠ v ∧ ∀ (p : Equiv.Perm (Fin n)), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v
+'P30.Orbit.swap_of_few_moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Orbit.split {n : ℕ} (G : SimpleGraph (Fin n)) (hg : P30.Eligible G)
+  (hc :
+    2 ≤ Nat.card (P30.Orbit.F G) →
+      Nat.card (P30.Orbit.TreeSpace (P30.Orbit.F G)) ≤ Nat.card (P30.Orbit.F G) ^ (Nat.card (P30.Orbit.F G) - 2)) :
+  (∃ f h, f ≤ n - 3 ∧ 2 * h ≤ n - f ∧ P30.count G ≤ f ^ (f - 2) * n ^ h) ∨
+    ∃ u v, u ≠ v ∧ ∀ (p : Equiv.Perm (Fin n)), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v
+'P30.Orbit.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Universal {n : ℕ} (G : SimpleGraph (Fin n)) (x : Fin n) : Prop
+'P30.Universal' does not depend on any axioms
+P30.universal_image {n : ℕ} {G : SimpleGraph (Fin n)} {p : Equiv.Perm (Fin n)} (hp : P30.Preserves G p) (x : Fin n) :
+  P30.Universal G (p x) ↔ P30.Universal G x
+'P30.universal_image' depends on axioms: [Quot.sound]
+P30.swap_universal {n : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n} (hu : P30.Universal G u) (hv : P30.Universal G v) :
+  P30.Preserves G (Equiv.swap u v)
+'P30.swap_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.eligible_of_pair {n : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n} (hne : u ≠ v) (hu : P30.Universal G u)
+  (hv : P30.Universal G v) : P30.Eligible G
+'P30.eligible_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.RigidOld {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n) : Prop
+'P30.RigidOld' depends on axioms: [propext, Quot.sound]
+P30.full_group {n : ℕ} {G : SimpleGraph (Fin n)} {u v : Fin n} (hne : u ≠ v) (hu : P30.Universal G u)
+  (hv : P30.Universal G v) (missing : ∀ (x : Fin n), x ≠ u → x ≠ v → ∃ y, Gᶜ.Adj x y) (rigid : P30.RigidOld G u v)
+  (p : Equiv.Perm (Fin n)) : P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v
+'P30.full_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Coloured.Frame : Type 1
+'P30.Coloured.Frame' does not depend on any axioms
+P30.Coloured.join (A B : P30.Coloured.Frame) : P30.Coloured.Frame
+'P30.Coloured.join' does not depend on any axioms
+P30.Coloured.model : P30.PlaneForest → Bool → P30.Coloured.Frame
+'P30.Coloured.model' does not depend on any axioms
+P30.Coloured.frame (T : P30.PlaneTree) : P30.Coloured.Frame
+'P30.Coloured.frame' does not depend on any axioms
+P30.Coloured.Represents.{u} {V : Type u} (G : SimpleGraph V) (colour : V → Bool) (r : V) (T : P30.PlaneTree) : Prop
+'P30.Coloured.Represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Coloured.recover.{u, v} {V : Type u} {W : Type v} {G : SimpleGraph V} {H : SimpleGraph W} {c : V → Bool}
+  {d : W → Bool} {u : V} {v : W} {T : P30.PlaneTree} (h : P30.Coloured.Represents G c u T)
+  (h' : P30.Coloured.Represents H d v T) : ∃ e, e u = v ∧ ∀ (a : V), d (e a) = c a
+'P30.Coloured.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Coloured.Parts.{u} {V : Type u} (G : SimpleGraph V) (r : V) : Type (u + 1)
+'P30.Coloured.Parts' depends on axioms: [Quot.sound]
+P30.Coloured.split.{u} {V : Type u} [Finite V] [Nontrivial V] (G : SimpleGraph V) (h : G.IsTree) (r : V) :
+  Nonempty (P30.Coloured.Parts G r)
+'P30.Coloured.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Coloured.parts_card.{u} {V : Type u} {G : SimpleGraph V} {r : V} (P : P30.Coloured.Parts G r) :
+  Nat.card V = Nat.card P.A + Nat.card P.B
+'P30.Coloured.parts_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Coloured.combine.{u} {V : Type u} {G : SimpleGraph V} {r : V} (P : P30.Coloured.Parts G r) (colour : V → Bool)
+  {U W : P30.PlaneTree} (hu : P30.Coloured.Represents P.L (fun x => colour (P.e (Sum.inl x))) P.a U)
+  (hw : P30.Coloured.Represents P.R (fun y => colour (P.e (Sum.inr y))) P.b W) :
+  P30.Coloured.Represents G colour r
+    { colour := U.colour, children := P30.PlaneForest.cons W.colour W.children U.children }
+'P30.Coloured.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Coloured.exists_rep_size.{u} (n : ℕ) {V : Type u} [Finite V] (G : SimpleGraph V) (colour : V → Bool) (r : V) :
+  Nat.card V = n → G.IsTree → ∃ T, P30.Coloured.Represents G colour r T
+'P30.Coloured.exists_rep_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Coloured.exists_rep.{u} {V : Type u} [Finite V] (G : SimpleGraph V) (colour : V → Bool) (r : V) (hG : G.IsTree) :
+  ∃ T, P30.Coloured.Represents G colour r T
+'P30.Coloured.exists_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.endpoints {N : ℕ} (e : Sym2 (Fin N)) : Fin N × Fin N
+'P30.endpoints' depends on axioms: [Classical.choice]
+P30.endpoints_spec {N : ℕ} (e : Sym2 (Fin N)) : s((P30.endpoints e).1, (P30.endpoints e).2) = e
+'P30.endpoints_spec' depends on axioms: [Classical.choice]
+P30.signedInc {N : ℕ} (v : Fin N) (e : Sym2 (Fin N)) : ℝ
+'P30.signedInc' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.rootedInc {N : ℕ} (r : Fin N) : Matrix { i // i ≠ r } (Sym2 (Fin N)) ℝ
+'P30.rootedInc' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.signedInc_mul {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (i j : Fin N) (e : Sym2 (Fin N))
+  (he : e ∈ G.edgeSet) :
+  P30.signedInc i e * P30.signedInc j e =
+    (if i = j then 1 else -1) * (SimpleGraph.incMatrix ℝ G i e * SimpleGraph.incMatrix ℝ G j e)
+'P30.signedInc_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.rooted_gram_lap {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (r : Fin N) :
+  P30.colGram (P30.rootedInc r) G.edgeFinset = (SimpleGraph.lapMatrix ℝ G).submatrix (fun i => ↑i) fun i => ↑i
+'P30.rooted_gram_lap' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lapEigen {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (i : Fin N) : ℝ
+'P30.lapEigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lap_eigenvector_le_six {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hd : G.maxDegree ≤ 3) {x : Fin N → ℝ}
+  (hx : x ≠ 0) {z : ℝ} (he : (SimpleGraph.lapMatrix ℝ G).mulVec x = z • x) : z ≤ 6
+'P30.lap_eigenvector_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lapEigen_nonneg {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (i : Fin N) : 0 ≤ P30.lapEigen G i
+'P30.lapEigen_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lapEigen_le_six {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hd : G.maxDegree ≤ 3) (i : Fin N) :
+  P30.lapEigen G i ≤ 6
+'P30.lapEigen_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lap_trace {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] :
+  (SimpleGraph.lapMatrix ℝ G).trace = 2 * ↑G.edgeFinset.card
+'P30.lap_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lapEigen_sum {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] : ∑ i, P30.lapEigen G i = 2 * ↑G.edgeFinset.card
+'P30.lapEigen_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lap_shift_det {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (t : ℝ) :
+  ((Matrix.scalar (Fin N)) t - SimpleGraph.lapMatrix ℝ G).det = ∏ i, (t - P30.lapEigen G i)
+'P30.lap_shift_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lap_shift_normalized {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hN : 0 < N) :
+  ((Matrix.scalar (Fin N)) ↑N - SimpleGraph.lapMatrix ℝ G).det / ↑N ^ N = ∏ i, (1 - P30.lapEigen G i / ↑N)
+'P30.lap_shift_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.exists_reduced_lapEigen {N : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hN : 0 < N) :
+  ∃ μ,
+    (∀ (i : Fin (N - 1)), 0 ≤ μ i) ∧
+      (G.maxDegree ≤ 3 → ∀ (i : Fin (N - 1)), μ i ≤ 6) ∧
+        ∑ i, μ i = 2 * ↑G.edgeFinset.card ∧ ∀ (f : ℝ → ℝ), ∏ i, f (P30.lapEigen G i) = f 0 * ∏ i, f (μ i)
+'P30.exists_reduced_lapEigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lap_shift_lower {N b q : ℕ} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj] (hN : 512 ≤ N) (hb : 1 ≤ b)
+  (h14 : 14 * b ≤ N) (hlog : ↑b ≤ 8 * Real.log ↑N) (hq : ↑N / ↑b - 1 ≤ ↑q) (hd : G.maxDegree ≤ 3)
+  (he : G.edgeFinset.card + q = N) :
+  Real.exp (-2) + Real.exp (-2) / (8 * Real.log ↑N) ≤
+    ((Matrix.scalar (Fin N)) ↑N - SimpleGraph.lapMatrix ℝ G).det / ↑N ^ N
+'P30.lap_shift_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.len (k d : ℕ) : ℕ
+'P30.Spine.len' does not depend on any axioms
+P30.Spine.pos {k : ℕ} (x : Fin k → Bool) : Option (Fin k) → ℕ
+'P30.Spine.pos' does not depend on any axioms
+P30.Spine.pos_bounds {k : ℕ} (x : Fin k → Bool) (d : ℕ) (a : Option (Fin k)) :
+  2 ≤ P30.Spine.pos x a ∧ P30.Spine.pos x a ≤ 2 * k + 2 ∧ P30.Spine.pos x a + 3 ≤ P30.Spine.len k d
+'P30.Spine.pos_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.pos_slot {k : ℕ} {x y : Fin k → Bool} {a b : Option (Fin k)} (h : P30.Spine.pos x a = P30.Spine.pos y b) :
+  a = b
+'P30.Spine.pos_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.pos_injective {k : ℕ} (x : Fin k → Bool) : Function.Injective (P30.Spine.pos x)
+'P30.Spine.pos_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.pos_decode {k : ℕ} {x y : Fin k → Bool} (h : Set.range (P30.Spine.pos x) ⊆ Set.range (P30.Spine.pos y)) :
+  x = y
+'P30.Spine.pos_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.no_reflection {k : ℕ} (x y : Fin k → Bool) (d : ℕ) :
+  ¬∀ (a : Option (Fin k)), P30.Spine.len k d - P30.Spine.pos x a ∈ Set.range (P30.Spine.pos y)
+'P30.Spine.no_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.Vertex (k d : ℕ) : Type
+'P30.Spine.Vertex' does not depend on any axioms
+P30.Spine.card_vertex (k d : ℕ) : Fintype.card (P30.Spine.Vertex k d) = 3 * k + 7 + d
+'P30.Spine.card_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.adj {k d : ℕ} (x : Fin k → Bool) : P30.Spine.Vertex k d → P30.Spine.Vertex k d → Prop
+'P30.Spine.adj' does not depend on any axioms
+P30.Spine.graph {k : ℕ} (x : Fin k → Bool) (d : ℕ) : SimpleGraph (P30.Spine.Vertex k d)
+'P30.Spine.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.sp (k d n : ℕ) : P30.Spine.Vertex k d
+'P30.Spine.sp' depends on axioms: [propext, Quot.sound]
+P30.Spine.idx {k d : ℕ} : P30.Spine.Vertex k d → ℕ
+'P30.Spine.idx' does not depend on any axioms
+P30.Spine.idx_sp {k d n : ℕ} (h : n ≤ P30.Spine.len k d) : P30.Spine.idx (P30.Spine.sp k d n) = n
+'P30.Spine.idx_sp' depends on axioms: [propext, Quot.sound]
+P30.Spine.sp_adj {k d : ℕ} {x : Fin k → Bool} {m n : ℕ} (hm : m ≤ P30.Spine.len k d) (hn : n ≤ P30.Spine.len k d) :
+  (P30.Spine.graph x d).Adj (P30.Spine.sp k d m) (P30.Spine.sp k d n) ↔ m + 1 = n ∨ n + 1 = m
+'P30.Spine.sp_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.sp_leaf {k d : ℕ} {x : Fin k → Bool} {n : ℕ} (hn : n ≤ P30.Spine.len k d) (a : Option (Fin k)) :
+  (P30.Spine.graph x d).Adj (P30.Spine.sp k d n) (Sum.inr a) ↔ n = P30.Spine.pos x a
+'P30.Spine.sp_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.internal {k d : ℕ} {x : Fin k → Bool} {v u w : P30.Spine.Vertex k d} (hu : (P30.Spine.graph x d).Adj v u)
+  (hw : (P30.Spine.graph x d).Adj v w) (hne : u ≠ w) :
+  1 ≤ P30.Spine.idx v ∧ P30.Spine.idx v < P30.Spine.len k d ∧ v = P30.Spine.sp k d (P30.Spine.idx v)
+'P30.Spine.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.direction {L : ℕ} (hL : 5 ≤ L) (f : ℕ → ℕ) (bound : ∀ (i : ℕ), 1 ≤ i → i < L → 1 ≤ f i ∧ f i < L)
+  (step : ∀ (i : ℕ), 1 ≤ i → i + 1 < L → f i + 1 = f (i + 1) ∨ f (i + 1) + 1 = f i)
+  (turn : ∀ (i : ℕ), 1 ≤ i → i + 2 < L → f i ≠ f (i + 2)) :
+  (∀ (i : ℕ), 1 ≤ i → i < L → f i = i) ∨ ∀ (i : ℕ), 1 ≤ i → i < L → f i + i = L
+'P30.Spine.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.sp_val {k d : ℕ} (i : Fin (P30.Spine.len k d + 1)) : P30.Spine.sp k d ↑i = Sum.inl i
+'P30.Spine.sp_val' depends on axioms: [propext, Quot.sound]
+P30.Spine.map_internal {k d : ℕ} {x y : Fin k → Bool} (e : P30.Spine.graph x d ≃g P30.Spine.graph y d) (i : ℕ)
+  (hi : 1 ≤ i) (hiL : i < P30.Spine.len k d) :
+  1 ≤ P30.Spine.idx (e (P30.Spine.sp k d i)) ∧
+    P30.Spine.idx (e (P30.Spine.sp k d i)) < P30.Spine.len k d ∧
+      e (P30.Spine.sp k d i) = P30.Spine.sp k d (P30.Spine.idx (e (P30.Spine.sp k d i)))
+'P30.Spine.map_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.map_direction {k d : ℕ} {x y : Fin k → Bool} (e : P30.Spine.graph x d ≃g P30.Spine.graph y d) :
+  (∀ (i : ℕ), 1 ≤ i → i < P30.Spine.len k d → e (P30.Spine.sp k d i) = P30.Spine.sp k d i) ∨
+    ∀ (i : ℕ), 1 ≤ i → i < P30.Spine.len k d → e (P30.Spine.sp k d i) = P30.Spine.sp k d (P30.Spine.len k d - i)
+'P30.Spine.map_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.map_leaf {k d : ℕ} {x y : Fin k → Bool} (e : P30.Spine.graph x d ≃g P30.Spine.graph y d) (a : Option (Fin k))
+  (j : ℕ) (hj : 2 ≤ j) (hjL : j + 2 ≤ P30.Spine.len k d)
+  (he : e (P30.Spine.sp k d (P30.Spine.pos x a)) = P30.Spine.sp k d j) :
+  ∃ b, e (Sum.inr a) = Sum.inr b ∧ P30.Spine.pos y b = j
+'P30.Spine.map_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.map_forward {k d : ℕ} {x y : Fin k → Bool} (e : P30.Spine.graph x d ≃g P30.Spine.graph y d) (i : ℕ) :
+  1 ≤ i → i < P30.Spine.len k d → e (P30.Spine.sp k d i) = P30.Spine.sp k d i
+'P30.Spine.map_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.decode_iso {k d : ℕ} {x y : Fin k → Bool} (e : P30.Spine.graph x d ≃g P30.Spine.graph y d) : x = y
+'P30.Spine.decode_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.fixed {k d : ℕ} {x y : Fin k → Bool} (e : P30.Spine.graph x d ≃g P30.Spine.graph y d)
+  (v : P30.Spine.Vertex k d) : e v = v
+'P30.Spine.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.rigid {k d : ℕ} {x : Fin k → Bool} (e : P30.Spine.graph x d ≃g P30.Spine.graph x d) : e = SimpleGraph.Iso.refl
+'P30.Spine.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.classify {k d : ℕ} {x y : Fin k → Bool} {d' : ℕ} (e : P30.Spine.graph x d ≃g P30.Spine.graph y d') :
+  d = d' ∧ x = y
+'P30.Spine.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.reachable {k d : ℕ} (x : Fin k → Bool) (v : P30.Spine.Vertex k d) :
+  (P30.Spine.graph x d).Reachable (P30.Spine.sp k d 0) v
+'P30.Spine.reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.connected {k : ℕ} (x : Fin k → Bool) (d : ℕ) : (P30.Spine.graph x d).Connected
+'P30.Spine.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.edge {k : ℕ} (x : Fin k → Bool) (d : ℕ) :
+  Fin (P30.Spine.len k d) ⊕ Option (Fin k) → ↑(P30.Spine.graph x d).edgeSet
+'P30.Spine.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.edge_surjective {k : ℕ} (x : Fin k → Bool) (d : ℕ) : Function.Surjective (P30.Spine.edge x d)
+'P30.Spine.edge_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.tree {k : ℕ} (x : Fin k → Bool) (d : ℕ) : (P30.Spine.graph x d).IsTree
+'P30.Spine.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.edge_count {k : ℕ} (x : Fin k → Bool) (d : ℕ) : Nat.card ↑(P30.Spine.graph x d).edgeSet = 3 * k + 7 + d - 1
+'P30.Spine.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.no_isolates {k d : ℕ} (x : Fin k → Bool) (v : P30.Spine.Vertex k d) : ∃ w, (P30.Spine.graph x d).Adj v w
+'P30.Spine.no_isolates' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.neighbors {k d : ℕ} (x : Fin k → Bool) (v : P30.Spine.Vertex k d) :
+  ∃ u w z, ∀ (t : P30.Spine.Vertex k d), (P30.Spine.graph x d).Adj v t → t = u ∨ t = w ∨ t = z
+'P30.Spine.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.degree_bounds {k d : ℕ} (x : Fin k → Bool) (v : P30.Spine.Vertex k d)
+  [Fintype ↑((P30.Spine.graph x d).neighborSet v)] :
+  1 ≤ (P30.Spine.graph x d).degree v ∧ (P30.Spine.graph x d).degree v ≤ 3
+'P30.Spine.degree_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Spine.marker_degree {k : ℕ} (x : Fin k → Bool) (d : ℕ)
+  [Fintype ↑((P30.Spine.graph x d).neighborSet (P30.Spine.sp k d 2))] :
+  (P30.Spine.graph x d).degree (P30.Spine.sp k d 2) = 3
+'P30.Spine.marker_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Preserves {n : ℕ} (G : SimpleGraph (Fin n)) (p : Equiv.Perm (Fin n)) : Prop
+'P30.Preserves' depends on axioms: [Quot.sound]
+P30.Eligible {n : ℕ} (G : SimpleGraph (Fin n)) : Prop
+'P30.Eligible' depends on axioms: [Quot.sound]
+P30.FixedTree {n : ℕ} (G T : SimpleGraph (Fin n)) : Prop
+'P30.FixedTree' depends on axioms: [Quot.sound]
+P30.count {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ
+'P30.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.domain (n : ℕ) : Finset (SimpleGraph (Fin n))
+'P30.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.M (n : ℕ) : ℕ
+'P30.M' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.mem_domain {n : ℕ} {G : SimpleGraph (Fin n)} : G ∈ P30.domain n ↔ P30.Eligible G
+'P30.mem_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.nonempty_domain {n : ℕ} (hn : 2 ≤ n) : (P30.domain n).Nonempty
+'P30.nonempty_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.count_le_M {n : ℕ} {G : SimpleGraph (Fin n)} (h : P30.Eligible G) : P30.count G ≤ P30.M n
+'P30.count_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.attained {n : ℕ} (hn : 2 ≤ n) : ∃ G, P30.Eligible G ∧ P30.M n = P30.count G
+'P30.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.gap (N : ℕ) : ℝ
+'P30.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Explicit : Prop
+'P30.Explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Question : Prop
+'P30.Question' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.answer_of_explicit (h : P30.Explicit) : P30.Question
+'P30.answer_of_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Semantics.preserves_edges {n : ℕ} (G : SimpleGraph (Fin n)) (p : Equiv.Perm (Fin n)) :
+  P30.Preserves G p ↔ Sym2.map ⇑p '' G.edgeSet = G.edgeSet
+'P30.Semantics.preserves_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Semantics.admissible {n : ℕ} (G : SimpleGraph (Fin n)) : Prop
+'P30.Semantics.admissible' depends on axioms: [Quot.sound]
+P30.Semantics.eligible_iff {n : ℕ} (G : SimpleGraph (Fin n)) : P30.Eligible G ↔ P30.Semantics.admissible G
+'P30.Semantics.eligible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Semantics.invariantSpanning {n : ℕ} (G T : SimpleGraph (Fin n)) : Prop
+'P30.Semantics.invariantSpanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Semantics.fixedTree_iff {n : ℕ} (G T : SimpleGraph (Fin n)) :
+  P30.FixedTree G T ↔ P30.Semantics.invariantSpanning G T
+'P30.Semantics.fixedTree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Semantics.count_eq {n : ℕ} (G : SimpleGraph (Fin n)) :
+  P30.count G = Nat.card { T // P30.Semantics.invariantSpanning G T }
+'P30.Semantics.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Semantics.maximum_spec {n : ℕ} (hn : 5 ≤ n) :
+  IsGreatest {k | ∃ G, P30.Semantics.admissible G ∧ k = Nat.card { T // P30.Semantics.invariantSpanning G T }} (P30.M n)
+'P30.Semantics.maximum_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Semantics.statement_iff :
+  P30.Explicit ↔
+    ∀ (N : ℕ),
+      512 ≤ N →
+        Real.exp (-2) / (8 * Real.log ↑N) ≤ ↑(P30.M (N + 2)) / ↑N ^ (N - 1) - Real.exp (-2) ∧
+          ↑(P30.M (N + 2)) / ↑N ^ (N - 1) - Real.exp (-2) ≤ 14 / Real.log ↑N
+'P30.Semantics.statement_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Semantics.star_swap : P30.Preserves (SimpleGraph.starGraph 0) (Equiv.swap 1 2)
+'P30.Semantics.star_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Semantics.edgewise_wrong :
+  ∃ G T p e, P30.Eligible G ∧ P30.FixedTree G T ∧ P30.Preserves G p ∧ e ∈ T.edgeSet ∧ Sym2.map (⇑p) e ≠ e
+'P30.Semantics.edgewise_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.Semantics.subgroup_wrong :
+  ∃ G T p, P30.Eligible G ∧ T ≤ G ∧ T.IsTree ∧ p ≠ 1 ∧ P30.Preserves G p ∧ P30.Preserves T p ∧ ¬P30.FixedTree G T
+'P30.Semantics.subgroup_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.count_transport {V W : Type} (H : SimpleGraph W) (e : V ≃ W) :
+  Nat.card (P30.Spanning H) = Nat.card (P30.Spanning (SimpleGraph.comap (⇑e) H))
+'P30.count_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.old_card {N : ℕ} {u v : Fin (N + 2)} (h : u ≠ v) : Nat.card ↑(P30.oldSet u v) = N
+'P30.old_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.labels {N : ℕ} {u v : Fin (N + 2)} (h : u ≠ v) : Fin N ≃ ↑(P30.oldSet u v)
+'P30.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.shared_bound {N : ℕ} {u v : Fin (N + 2)} {G : SimpleGraph (Fin (N + 2))} (h : u ≠ v) :
+  Nat.card (P30.Shared G u v) ≤ N
+'P30.shared_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.shared_full {N : ℕ} {u v : Fin (N + 2)} {G : SimpleGraph (Fin (N + 2))} (h : u ≠ v) (hu : P30.Universal G u)
+  (hv : P30.Universal G v) : Nat.card (P30.Shared G u v) = N
+'P30.shared_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.count_labelled {N : ℕ} {u v : Fin (N + 2)} {G : SimpleGraph (Fin (N + 2))} (hn : 0 < N) (h : u ≠ v)
+  (hg : ∀ (p : Equiv.Perm (Fin (N + 2))), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v)
+  (e : Fin N ≃ ↑(P30.oldSet u v)) :
+  P30.count G =
+    Nat.card (P30.Shared G u v) *
+      Nat.card (P30.Spanning (SimpleGraph.comap (⇑e) (SimpleGraph.induce (P30.oldSet u v) G)))
+'P30.count_labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.missingGraph {N : ℕ} {u v : Fin (N + 2)} (F : SimpleGraph (Fin N)) (e : Fin N ≃ ↑(P30.oldSet u v)) :
+  SimpleGraph (Fin (N + 2))
+'P30.missingGraph' depends on axioms: [Quot.sound]
+P30.old_adj {N : ℕ} {u v : Fin (N + 2)} (F : SimpleGraph (Fin N)) (e : Fin N ≃ ↑(P30.oldSet u v)) (i j : Fin N) :
+  (P30.missingGraph F e).Adj ↑(e i) ↑(e j) ↔ F.Adj i j
+'P30.old_adj' depends on axioms: [Quot.sound]
+P30.old_compl {N : ℕ} {u v : Fin (N + 2)} (F : SimpleGraph (Fin N)) (e : Fin N ≃ ↑(P30.oldSet u v)) :
+  SimpleGraph.comap (⇑e) (SimpleGraph.induce (P30.oldSet u v) (P30.missingGraph F e)ᶜ) = Fᶜ
+'P30.old_compl' depends on axioms: [propext, Quot.sound]
+P30.universal_pair {N : ℕ} {u v : Fin (N + 2)} (F : SimpleGraph (Fin N)) (e : Fin N ≃ ↑(P30.oldSet u v)) :
+  P30.Universal (P30.missingGraph F e)ᶜ u ∧ P30.Universal (P30.missingGraph F e)ᶜ v
+'P30.universal_pair' depends on axioms: [propext, Quot.sound]
+P30.lift_missing {N : ℕ} {u v : Fin (N + 2)} (F : SimpleGraph (Fin N)) (e : Fin N ≃ ↑(P30.oldSet u v))
+  (h : ∀ (i : Fin N), ∃ j, F.Adj i j) (x : Fin (N + 2)) (hu : x ≠ u) (hv : x ≠ v) :
+  ∃ y, (P30.missingGraph F e)ᶜᶜ.Adj x y
+'P30.lift_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.lift_rigid {N : ℕ} {u v : Fin (N + 2)} (F : SimpleGraph (Fin N)) (e : Fin N ≃ ↑(P30.oldSet u v))
+  (h : ∀ (p : F ≃g F) (i : Fin N), p i = i) : P30.RigidOld (P30.missingGraph F e)ᶜ u v
+'P30.lift_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.crossing {n : ℕ} {T : SimpleGraph (Fin n)} {u v x y : Fin n} (p : T.Walk x y) (hx : x = u ∨ x = v)
+  (hy : y ≠ u ∧ y ≠ v) : ∃ w, w ≠ u ∧ w ≠ v ∧ (T.Adj u w ∨ T.Adj v w)
+'P30.crossing' does not depend on any axioms
+P30.swap_row {n : ℕ} {T : SimpleGraph (Fin n)} {u v : Fin n} (hp : P30.Preserves T (Equiv.swap u v)) {x : Fin n}
+  (hu : x ≠ u) (hv : x ≠ v) : T.Adj v x ↔ T.Adj u x
+'P30.swap_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.common_unique {n : ℕ} {T : SimpleGraph (Fin n)} {u v : Fin n} (ht : T.IsTree) (hn : u ≠ v) {w z : Fin n}
+  (hw : T.Adj u w) (hv : T.Adj v w) (hz : T.Adj u z) (hzv : T.Adj v z) : w = z
+'P30.common_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.twin_leaves {n : ℕ} {T : SimpleGraph (Fin n)} {u v : Fin n} (ht : T.IsTree) (hn : u ≠ v)
+  (hp : P30.Preserves T (Equiv.swap u v)) (old : ∃ x, x ≠ u ∧ x ≠ v) :
+  ∃ w, w ≠ u ∧ w ≠ v ∧ (∀ (x : Fin n), T.Adj u x ↔ x = w) ∧ ∀ (x : Fin n), T.Adj v x ↔ x = w
+'P30.twin_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.fixedTree_iff_swap {n : ℕ} {T G : SimpleGraph (Fin n)} {u v : Fin n}
+  (hg : ∀ (p : Equiv.Perm (Fin n)), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v) :
+  P30.FixedTree G T ↔ T ≤ G ∧ T.IsTree ∧ P30.Preserves T (Equiv.swap u v)
+'P30.fixedTree_iff_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.upperLogSqrt {x : ℝ} (hx : 0 < x) : Real.log x ≤ √x
+'P30.upperLogSqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.upperExpShift {t : ℝ} (ht : 0 ≤ t) (ht' : t ≤ 2) : Real.exp (-2 + t) ≤ Real.exp (-2) + t
+'P30.upperExpShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.upperComponentError {x a : ℝ} (hx : 1 < x) (ha : a ≤ √x + 6 * Real.log 2 * x / Real.log x) :
+  2 * a / x ≤ 14 / Real.log x
+'P30.upperComponentError' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.upperProduct {N a m s : ℕ} (lam : Fin (N - 1) → ℝ) (hN : 512 ≤ N) (ha : a ≤ N)
+  (hcount : ↑a ≤ √↑N + 6 * Real.log 2 * ↑N / Real.log ↑N) (hm : N - a ≤ m) (_hlo : ∀ (i : Fin (N - 1)), 0 ≤ lam i)
+  (hhi : ∀ (i : Fin (N - 1)), lam i ≤ ↑N) (hsum : ∑ i, lam i = 2 * ↑m) (hs : s ≤ N) :
+  ↑s / ↑N * ∏ i, (1 - lam i / ↑N) ≤ Real.exp (-2) + 14 / Real.log ↑N
+'P30.upperProduct' depends on axioms: [propext, Classical.choice, Quot.sound]

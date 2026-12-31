@@ -1,0 +1,84 @@
+{
+  "packages": {
+    "Cli": {
+      "header": "MIT",
+      "library_used": false,
+      "license_file": "https://github.com/leanprover/lean4-cli/blob/6130a47896ce867c6a4a55373441e59e565bad0f/LICENSE",
+      "revision": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "sha256": "f7e95706807e931782b6efd9a9d2789508a52423ad67b56ee7e5e324362d4aac",
+      "vendored": false
+    },
+    "LeanSearchClient": {
+      "header": "Apache-2.0",
+      "library_used": true,
+      "license_file": "https://github.com/leanprover-community/LeanSearchClient/blob/5f4d51b81cbd3f6b32b156bfad9056621a040404/LICENSE",
+      "revision": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "vendored": false
+    },
+    "Qq": {
+      "header": "Apache-2.0",
+      "library_used": true,
+      "license_file": "https://github.com/leanprover-community/quote4/blob/92c15be17b7caf78c2ad767ec40f89052d908d81/LICENSE",
+      "revision": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "vendored": false
+    },
+    "aesop": {
+      "header": "Apache-2.0",
+      "library_used": true,
+      "license_file": "https://github.com/leanprover-community/aesop/blob/3448c0bcc5ce01b2d1546e483ec3620e32df3d0e/LICENSE",
+      "revision": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "vendored": false
+    },
+    "batteries": {
+      "header": "Apache-2.0",
+      "library_used": true,
+      "license_file": "https://github.com/leanprover-community/batteries/blob/4488d40d070b9700d4d5a6aa342f0d40c31b2a2d/LICENSE",
+      "revision": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "vendored": false
+    },
+    "importGraph": {
+      "header": "Apache-2.0",
+      "library_used": true,
+      "license_file": "https://github.com/leanprover-community/import-graph/blob/16f02aa7642864af59f1ff0e384a015994db9118/LICENSE",
+      "revision": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "vendored": false
+    },
+    "mathlib": {
+      "header": "Apache-2.0",
+      "library_used": true,
+      "license_file": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/LICENSE",
+      "revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "vendored": false
+    },
+    "plausible": {
+      "header": "Apache-2.0",
+      "library_used": true,
+      "license_file": "https://github.com/leanprover-community/plausible/blob/b7eb3304aeae834b12dda98993a37f6a41f6f0bb/LICENSE",
+      "revision": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "vendored": false
+    },
+    "proofwidgets": {
+      "header": "Apache-2.0",
+      "library_used": true,
+      "license_file": "https://github.com/leanprover-community/ProofWidgets4/blob/4be2e3d5087eeb272cf5a8853b8f9dd025ef5957/LICENSE",
+      "revision": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "vendored": false
+    }
+  },
+  "toolchain": {
+    "files": {
+      "LICENSE": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+      "LICENSES": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+    },
+    "release": "4.33.1",
+    "vendored": false
+  }
+}

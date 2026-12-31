@@ -1,0 +1,257 @@
+P30.G29Q.costCheck {N : ℕ} {G : SimpleGraph (Fin (N + 2))} {u v : Fin (N + 2)} (hn : 512 ≤ N) (h : u ≠ v)
+  (hg : ∀ (p : Equiv.Perm (Fin (N + 2))), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v)
+  (e : Fin N ≃ ↑(P30.oldSet u v)) :
+  have F := P30.missingOld G e;
+  P30.ratio G - Real.exp (-2) ≤ 2 * ↑(Nat.card (P30.Coloured.Trees F)) / ↑N ∧
+    (Nat.card (P30.Shared G u v) = N →
+      F.maxDegree ≤ 3 →
+        (∀ (C : F.ConnectedComponent), C.toSimpleGraph.IsTree) →
+          0 < P30.ratio G ∧
+            0 ≤ -2 + 2 * ↑(Nat.card F.ConnectedComponent) / ↑N - Real.log (P30.ratio G) ∧
+              -2 + 2 * ↑(Nat.card F.ConnectedComponent) / ↑N - Real.log (P30.ratio G) ≤ 12 / ↑N)
+'P30.G29Q.costCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.isolate_obstruction {N : ℕ} {u v : Fin (N + 2)} (F : SimpleGraph (Fin N)) (e : Fin N ≃ ↑(P30.oldSet u v))
+  (i : Fin N) (isolated : ∀ (j : Fin N), ¬F.Adj i j) :
+  have H := (P30.missingGraph F e)ᶜ;
+  P30.Universal H ↑(e i) ∧
+    P30.Preserves H (Equiv.swap u ↑(e i)) ∧
+      ¬∀ (p : Equiv.Perm (Fin (N + 2))), P30.Preserves H p ↔ p = 1 ∨ p = Equiv.swap u v
+'P30.G29.isolate_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.one_missing_mark {N : ℕ} {G : SimpleGraph (Fin (N + 2))} {u v : Fin (N + 2)} (hn : 512 ≤ N) (h : u ≠ v)
+  (hg : ∀ (p : Equiv.Perm (Fin (N + 2))), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v)
+  (e : Fin N ≃ ↑(P30.oldSet u v)) (hs : Nat.card (P30.Shared G u v) = N - 1) (ht : (P30.missingOld G e).IsAcyclic)
+  (hd : (P30.missingOld G e).maxDegree ≤ 3) (hq : Nat.card (P30.missingOld G e).ConnectedComponent = 2) :
+  0 < 1 - 1 / ↑N ∧
+    0 < P30.ratio G ∧ ∃ δ, 0 ≤ δ ∧ δ ≤ 12 / ↑N ∧ Real.log (P30.ratio G) + 2 = 4 / ↑N + Real.log (1 - 1 / ↑N) - δ
+'P30.G29.one_missing_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.truncation_control : (P30.G29.readWord fun i => Nat.testBit 2 ↑i) = P30.G29.readWord fun i => Nat.testBit 0 ↑i
+'P30.G29.truncation_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.remainder_control :
+  have x := 15 / 16;
+  0 < 1 - x ∧ x ^ 2 < -x - Real.log (1 - x)
+'P30.G29.remainder_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.foot {k d : ℕ} (x : Fin k → Bool) : P30.Spine.Vertex k d → ℕ
+'P30.G29.foot' does not depend on any axioms
+P30.G29.walk_bound {k d : ℕ} {x : Fin k → Bool} {u v : P30.Spine.Vertex k d} (w : (P30.Spine.graph x d).Walk u v) :
+  P30.G29.foot x v ≤ P30.G29.foot x u + w.length
+'P30.G29.walk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.along {k d : ℕ} (x : Fin k → Bool) {i j : ℕ} (h : i ≤ j) (hj : j ≤ P30.Spine.len k d) :
+  (P30.Spine.graph x d).dist (P30.Spine.sp k d i) (P30.Spine.sp k d j) + i = j
+'P30.G29.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.path_distance {k d : ℕ} (x : Fin k → Bool) {i j : ℕ} (hi : i ≤ P30.Spine.len k d) (hj : j ≤ P30.Spine.len k d) :
+  (P30.Spine.graph x d).dist (P30.Spine.sp k d i) (P30.Spine.sp k d j) = j - i + (i - j)
+'P30.G29.path_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.from_leaf {k d : ℕ} (x : Fin k → Bool) (a : Option (Fin k)) (i : ℕ) (hi : i ≤ P30.Spine.len k d) :
+  (P30.Spine.graph x d).dist (Sum.inr a) (P30.Spine.sp k d i) ≤ 1 + (i - P30.Spine.pos x a + (P30.Spine.pos x a - i))
+'P30.G29.from_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.leaf_path {k d : ℕ} (x : Fin k → Bool) (a : Option (Fin k)) (i : Fin (P30.Spine.len k d + 1)) :
+  (P30.Spine.graph x d).dist (Sum.inr a) (Sum.inl i) ≤
+      1 + max (P30.Spine.pos x a) (P30.Spine.len k d - P30.Spine.pos x a) ∧
+    1 + max (P30.Spine.pos x a) (P30.Spine.len k d - P30.Spine.pos x a) ≤ P30.Spine.len k d - 1
+'P30.G29.leaf_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.leaf_leaf {k : ℕ} (x : Fin k → Bool) (d : ℕ) (a b : Option (Fin k)) :
+  (P30.Spine.graph x d).dist (Sum.inr a) (Sum.inr b) ≤ P30.Spine.len k d - 3
+'P30.G29.leaf_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.unique_diameter {k d : ℕ} (x : Fin k → Bool) (u v : P30.Spine.Vertex k d) :
+  have L := P30.Spine.len k d;
+  (P30.Spine.graph x d).dist u v ≤ L ∧
+    ((P30.Spine.graph x d).dist u v = L ↔
+      u = P30.Spine.sp k d 0 ∧ v = P30.Spine.sp k d L ∨ v = P30.Spine.sp k d 0 ∧ u = P30.Spine.sp k d L)
+'P30.G29.unique_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.orientations {N : ℕ} (F : SimpleGraph (Fin N)) [DecidableRel F.Adj] (e : Sym2 (Fin N)) (he : e ∈ F.edgeFinset) :
+  have a := (P30.endpoints e).1;
+  have b := (P30.endpoints e).2;
+  a ≠ b ∧ {p ∈ {p | F.Adj p.1 p.2} | s(p.1, p.2) = e} = {(a, b), (b, a)}
+'P30.G29.orientations' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.edge_average {N : ℕ} (F : SimpleGraph (Fin N)) [DecidableRel F.Adj] (f : Fin N → Fin N → ℝ)
+  (hf : ∀ (i j : Fin N), f i j = f j i) :
+  (∑ i, ∑ j, if F.Adj i j then f i j else 0) / 2 = ∑ e ∈ F.edgeFinset, f (P30.endpoints e).1 (P30.endpoints e).2
+'P30.G29.edge_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.endpoint_sum {N : ℕ} (F : SimpleGraph (Fin N)) [DecidableRel F.Adj] (f : Fin N → ℝ) :
+  ∑ e ∈ F.edgeFinset, (f (P30.endpoints e).1 + f (P30.endpoints e).2) = ∑ i, ↑(F.degree i) * f i
+'P30.G29.endpoint_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.energy {N : ℕ} (F : SimpleGraph (Fin N)) [DecidableRel F.Adj] (hd : F.maxDegree ≤ 3) (z : Fin N → ℝ) :
+  have Q := (((Matrix.toLinearMap₂' ℝ) (SimpleGraph.lapMatrix ℝ F)) z) z;
+  Q = ∑ e ∈ F.edgeFinset, (z (P30.endpoints e).1 - z (P30.endpoints e).2) ^ 2 ∧
+    Q ≤ 2 * ∑ i, ↑(F.degree i) * z i ^ 2 ∧ 2 * ∑ i, ↑(F.degree i) * z i ^ 2 ≤ 6 * ∑ i, z i ^ 2
+'P30.G29.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.square_row {N : ℕ} (F : SimpleGraph (Fin N)) [DecidableRel F.Adj] (i : Fin N) :
+  ∑ j, SimpleGraph.lapMatrix ℝ F i j ^ 2 = ↑(F.degree i) ^ 2 + ↑(F.degree i)
+'P30.G29.square_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.trace_square {N : ℕ} (F : SimpleGraph (Fin N)) [DecidableRel F.Adj] :
+  (SimpleGraph.lapMatrix ℝ F ^ 2).trace = ∑ i, ∑ j, SimpleGraph.lapMatrix ℝ F i j ^ 2 ∧
+    ∑ i, ∑ j, SimpleGraph.lapMatrix ℝ F i j ^ 2 = ∑ i, ↑(F.degree i) ^ 2 + 2 * ↑F.edgeFinset.card
+'P30.G29.trace_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.digits {k : ℕ} (x : Fin k → Bool) : List ℕ
+'P30.G29.digits' does not depend on any axioms
+P30.G29.sites {k : ℕ} (x : Fin k → Bool) : List ℕ
+'P30.G29.sites' does not depend on any axioms
+P30.G29.finalData (N : ℕ) (h : 512 ≤ N) : ℕ × ℕ × ℕ × ℕ × List ℕ × ℕ × ℕ × List ℕ
+'P30.G29.finalData' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.first_figure : P30.Spine.len 1 1 = 8 ∧ (P30.G29.sites fun x => false) = [2, 3]
+'P30.G29.first_figure' does not depend on any axioms
+P30.G29.last_figure :
+  P30.G29.finalData 512 ⋯ = (9, 34, 15, 2, [0, 1, 1, 1, 0, 0, 0, 0, 0], 36, 25, [2, 3, 6, 8, 10, 11, 13, 15, 17, 19])
+'P30.G29.last_figure' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.zero_tail :
+  P30.G29.finalData 544 ⋯ = (9, 34, 16, 0, [1, 1, 1, 1, 0, 0, 0, 0, 0], 34, 23, [2, 4, 6, 8, 10, 11, 13, 15, 17, 19])
+'P30.G29.zero_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.one_tail :
+  P30.G29.finalData 545 ⋯ = (9, 34, 16, 1, [1, 1, 1, 1, 0, 0, 0, 0, 0], 35, 24, [2, 4, 6, 8, 10, 11, 13, 15, 17, 19])
+'P30.G29.one_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.tableEntry (N : ℕ) : ℝ
+'P30.G29.tableEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.table_bound (N : ℕ) (h : 512 ≤ N) :
+  ∃ G u v e,
+    P30.Eligible G ∧
+      Nonempty (P30.G29.prescribed ⋯ ≃g P30.missingOld G e) ∧
+        0 < P30.ratio G ∧ P30.G29.tableEntry N ≤ Real.log (P30.ratio G) + 2
+'P30.G29.table_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.table_values :
+  P30.G29.tableEntry 512 = 9 / 256 ∧ P30.G29.tableEntry 544 = 5 / 136 ∧ P30.G29.tableEntry 545 = 4 / 109
+'P30.G29.table_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.forest_sum {N : ℕ} (F : SimpleGraph (Fin N)) (ht : F.IsAcyclic) :
+  F.edgeFinset.card + Nat.card F.ConnectedComponent = N
+'P30.G29.forest_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.full_product {N : ℕ} {G : SimpleGraph (Fin (N + 2))} {u v : Fin (N + 2)} (hn : 0 < N) (h : u ≠ v)
+  (hg : ∀ (p : Equiv.Perm (Fin (N + 2))), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v)
+  (e : Fin N ≃ ↑(P30.oldSet u v)) (hs : Nat.card (P30.Shared G u v) = N) :
+  P30.ratio G = ∏ i, (1 - P30.lapEigen (P30.missingOld G e) i / ↑N)
+'P30.G29.full_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.Certified {N : ℕ} (F : SimpleGraph (Fin N)) (q : ℕ) (R : ℝ) : Prop
+'P30.G29.Certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.graph_estimate {N : ℕ} {G : SimpleGraph (Fin (N + 2))} {u v : Fin (N + 2)} (hn : 512 ≤ N) (h : u ≠ v)
+  (hg : ∀ (p : Equiv.Perm (Fin (N + 2))), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v)
+  (e : Fin N ≃ ↑(P30.oldSet u v)) (hs : Nat.card (P30.Shared G u v) = N) (ht : (P30.missingOld G e).IsAcyclic)
+  (hd : (P30.missingOld G e).maxDegree ≤ 3) :
+  P30.G29.Certified (P30.missingOld G e) (Nat.card (P30.missingOld G e).ConnectedComponent) (P30.ratio G)
+'P30.G29.graph_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.gain {N : ℕ} {G : SimpleGraph (Fin (N + 2))} {u v : Fin (N + 2)} (hn : 512 ≤ N) (h : u ≠ v)
+  (hg : ∀ (p : Equiv.Perm (Fin (N + 2))), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v)
+  (e : Fin N ≃ ↑(P30.oldSet u v)) (hs : Nat.card (P30.Shared G u v) = N) (ht : (P30.missingOld G e).IsAcyclic)
+  (hd : (P30.missingOld G e).maxDegree ≤ 3) :
+  have q := ↑(Nat.card (P30.missingOld G e).ConnectedComponent);
+  have err := -2 + 2 * q / ↑N - Real.log (P30.ratio G);
+  0 < P30.ratio G ∧ 0 ≤ err ∧ err ≤ 12 * (↑N - q) / ↑N ^ 2 ∧ err ≤ 12 / ↑N
+'P30.G29.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.restore {N : ℕ} {u v : Fin (N + 2)} {k b q r : ℕ} (hn : 512 ≤ N) (hb : P30.BlockBounds N k b q r) (h : u ≠ v)
+  (e : Fin N ≃ ↑(P30.oldSet u v)) :
+  ∃ G,
+    P30.Eligible G ∧
+      P30.Universal G u ∧
+        P30.Universal G v ∧
+          (∀ (x : Fin (N + 2)), P30.Universal G x ↔ x = u ∨ x = v) ∧
+            (∀ (p : Equiv.Perm (Fin (N + 2))), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v) ∧
+              Nat.card (P30.Shared G u v) = N ∧
+                Nonempty (P30.G29.prescribed hb ≃g P30.missingOld G e) ∧
+                  P30.Forest.Good (P30.missingOld G e) N q ∧ P30.G29.Certified (P30.missingOld G e) q (P30.ratio G)
+'P30.G29.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.prescribed_lower (N : ℕ) (hn : 512 ≤ N) :
+  have b := 3 * Nat.log 2 N + 7;
+  have q := N / b;
+  ∃ G u v e,
+    u ≠ v ∧
+      P30.Eligible G ∧
+        (∀ (x : Fin (N + 2)), P30.Universal G x ↔ x = u ∨ x = v) ∧
+          (∀ (p : Equiv.Perm (Fin (N + 2))), P30.Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v) ∧
+            Nat.card (P30.Shared G u v) = N ∧
+              Nonempty (P30.G29.prescribed ⋯ ≃g P30.missingOld G e) ∧
+                P30.Forest.Good (P30.missingOld G e) N q ∧
+                  P30.G29.Certified (P30.missingOld G e) q (P30.ratio G) ∧
+                    0 < P30.ratio G ∧
+                      (2 * ↑q - 12) / ↑N ≤ Real.log (P30.ratio G) + 2 ∧
+                        2 / ↑b - 14 / ↑N ≤ (2 * ↑q - 12) / ↑N ∧
+                          1 / ↑b ≤ 2 / ↑b - 14 / ↑N ∧
+                            1 / (8 * Real.log ↑N) ≤ 1 / ↑b ∧
+                              Real.exp (-2) / (8 * Real.log ↑N) ≤ P30.ratio G - Real.exp (-2) ∧
+                                P30.ratio G - Real.exp (-2) ≤ P30.gap N
+'P30.G29.prescribed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.factor {x : ℝ} (h : 0 ≤ x) (h' : x ≤ 1 / 2) :
+  0 < 1 - x ∧ 0 ≤ -x - Real.log (1 - x) ∧ -x - Real.log (1 - x) ≤ x ^ 2
+'P30.G29.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.Estimate.{u_1} {ι : Type u_1} [Fintype ι] (n q R : ℝ) (μ : ι → ℝ) : Prop
+'P30.G29.Estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.error_sum.{u_1} {ι : Type u_1} [Fintype ι] {n q R : ℝ} {μ : ι → ℝ} (hn : 0 < n) (hs : ∑ i, μ i = 2 * (n - q))
+  (hp : ∀ (i : ι), 0 < 1 - μ i / n) (he : R = ∏ i, (1 - μ i / n)) :
+  -2 + 2 * q / n - Real.log R = ∑ i, (-(μ i / n) - Real.log (1 - μ i / n))
+'P30.G29.error_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.estimate.{u_1} {ι : Type u_1} [Fintype ι] {n q R : ℝ} {μ : ι → ℝ} (hn : 12 ≤ n) (hq : 0 ≤ q)
+  (lo : ∀ (i : ι), 0 ≤ μ i) (hi : ∀ (i : ι), μ i ≤ 6) (hs : ∑ i, μ i = 2 * (n - q)) (he : R = ∏ i, (1 - μ i / n)) :
+  P30.G29.Estimate n q R μ
+'P30.G29.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.rounding.{u_1} {ι : Type u_1} [Fintype ι] {n q R : ℝ} {μ : ι → ℝ} {b : ℝ} (hn : 0 < n) (hb : 0 < b)
+  (h14 : 14 * b ≤ n) (hl : b ≤ 8 * Real.log n) (hq : n / b - 1 ≤ q) (h : P30.G29.Estimate n q R μ) :
+  (2 * q - 12) / n ≤ Real.log R + 2 ∧
+    2 / b - 14 / n ≤ (2 * q - 12) / n ∧
+      1 / b ≤ 2 / b - 14 / n ∧ 1 / (8 * Real.log n) ≤ 1 / b ∧ Real.exp (-2) / (8 * Real.log n) ≤ R - Real.exp (-2)
+'P30.G29.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.bit_split (n k : ℕ) : ∑ i, (n.testBit ↑i).toNat * 2 ^ ↑i + n / 2 ^ k * 2 ^ k = n
+'P30.G29.bit_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.readWord {k : ℕ} (x : Fin k → Bool) : ℕ
+'P30.G29.readWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.read_bits {k n : ℕ} (hn : n < 2 ^ k) : (P30.G29.readWord fun i => n.testBit ↑i) = n
+'P30.G29.read_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.words {N k b q r : ℕ} (h : P30.BlockBounds N k b q r) : Fin q ↪ Fin k → Bool
+'P30.G29.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.lastIndex {N k b q r : ℕ} (h : P30.BlockBounds N k b q r) : Fin q
+'P30.G29.lastIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.expansion {N k b q r : ℕ} (h : P30.BlockBounds N k b q r) (j : Fin q) :
+  ∑ i, ((P30.G29.words h) j i).toNat * 2 ^ ↑i = ↑j
+'P30.G29.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.piece {N k b q r : ℕ} (h : P30.BlockBounds N k b q r) (j : Fin q) :
+  SimpleGraph (P30.Spine.Vertex k (P30.Forest.extra (P30.G29.lastIndex h) r j))
+'P30.G29.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.prescribed {N k b q r : ℕ} (h : P30.BlockBounds N k b q r) :
+  SimpleGraph ((i : Fin q) × P30.Spine.Vertex k (P30.Forest.extra (P30.G29.lastIndex h) r i))
+'P30.G29.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.piece_order {N k b q r : ℕ} (h : P30.BlockBounds N k b q r) (j : Fin q) :
+  Fintype.card (P30.Spine.Vertex k (P30.Forest.extra (P30.G29.lastIndex h) r j)) = b + if ↑j = q - 1 then r else 0
+'P30.G29.piece_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.piece_unique {N k b q r : ℕ} (h : P30.BlockBounds N k b q r) {i j : Fin q}
+  (f : P30.G29.piece h i ≃g P30.G29.piece h j) : i = j
+'P30.G29.piece_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.exact_forest {N k b q r : ℕ} (h : P30.BlockBounds N k b q r) : P30.Forest.Good (P30.G29.prescribed h) N q
+'P30.G29.exact_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.word_lemma {k : ℕ} (x : Fin k → Bool) (d : ℕ) :
+  (P30.Spine.graph x d).IsTree ∧
+    Fintype.card (P30.Spine.Vertex k d) = 3 * k + 7 + d ∧
+      (P30.Spine.graph x d).maxDegree = 3 ∧
+        (∀ (f : P30.Spine.graph x d ≃g P30.Spine.graph x d), f = SimpleGraph.Iso.refl) ∧
+          ∀ (y : Fin k → Bool) (d' : ℕ) (a : P30.Spine.graph x d ≃g P30.Spine.graph y d'), x = y ∧ d = d'
+'P30.G29.word_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.fin_copy {N k b q r : ℕ} (h : P30.BlockBounds N k b q r) :
+  ∃ F, Nonempty (P30.G29.prescribed h ≃g F) ∧ P30.Forest.Good F N q
+'P30.G29.fin_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.Estimate.spectrum.{u_1} {ι : Type u_1} [Fintype ι] {n q R : ℝ} {μ : ι → ℝ} (self : P30.G29.Estimate n q R μ)
+  (i : ι) : 0 ≤ μ i ∧ μ i ≤ 6
+'P30.G29.Estimate.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.Estimate.traceSum.{u_1} {ι : Type u_1} [Fintype ι] {n q R : ℝ} {μ : ι → ℝ} (self : P30.G29.Estimate n q R μ) :
+  ∑ i, μ i = 2 * (n - q)
+'P30.G29.Estimate.traceSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.Estimate.squareSum.{u_1} {ι : Type u_1} [Fintype ι] {n q R : ℝ} {μ : ι → ℝ} (self : P30.G29.Estimate n q R μ) :
+  ∑ i, μ i ^ 2 ≤ 12 * (n - q)
+'P30.G29.Estimate.squareSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.Estimate.domain.{u_1} {ι : Type u_1} [Fintype ι] {n q R : ℝ} {μ : ι → ℝ} (self : P30.G29.Estimate n q R μ)
+  (i : ι) : 0 ≤ μ i / n ∧ μ i / n ≤ 1 / 2 ∧ 0 < 1 - μ i / n
+'P30.G29.Estimate.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.Estimate.product.{u_1} {ι : Type u_1} [Fintype ι] {n q R : ℝ} {μ : ι → ℝ} (self : P30.G29.Estimate n q R μ) :
+  R = ∏ i, (1 - μ i / n)
+'P30.G29.Estimate.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.Estimate.positive.{u_1} {ι : Type u_1} [Fintype ι] {n q R : ℝ} {μ : ι → ℝ} (self : P30.G29.Estimate n q R μ) :
+  0 < R
+'P30.G29.Estimate.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.Estimate.exactError.{u_1} {ι : Type u_1} [Fintype ι] {n q R : ℝ} {μ : ι → ℝ} (self : P30.G29.Estimate n q R μ) :
+  -2 + 2 * q / n - Real.log R = ∑ i, (-(μ i / n) - Real.log (1 - μ i / n))
+'P30.G29.Estimate.exactError' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.Estimate.sign.{u_1} {ι : Type u_1} [Fintype ι] {n q R : ℝ} {μ : ι → ℝ} (self : P30.G29.Estimate n q R μ) :
+  0 ≤ -2 + 2 * q / n - Real.log R
+'P30.G29.Estimate.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.Estimate.quadratic.{u_1} {ι : Type u_1} [Fintype ι] {n q R : ℝ} {μ : ι → ℝ} (self : P30.G29.Estimate n q R μ) :
+  -2 + 2 * q / n - Real.log R ≤ (∑ i, μ i ^ 2) / n ^ 2
+'P30.G29.Estimate.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.Estimate.sharp.{u_1} {ι : Type u_1} [Fintype ι] {n q R : ℝ} {μ : ι → ℝ} (self : P30.G29.Estimate n q R μ) :
+  -2 + 2 * q / n - Real.log R ≤ 12 * (n - q) / n ^ 2
+'P30.G29.Estimate.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.Estimate.coarse.{u_1} {ι : Type u_1} [Fintype ι] {n q R : ℝ} {μ : ι → ℝ} (self : P30.G29.Estimate n q R μ) :
+  -2 + 2 * q / n - Real.log R ≤ 12 / n
+'P30.G29.Estimate.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]

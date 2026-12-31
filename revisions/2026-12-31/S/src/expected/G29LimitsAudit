@@ -1,0 +1,52 @@
+def P30.gap : ℕ → ℝ :=
+fun N => ↑(M (N + 2)) / ↑N ^ (N - 1) - rexp (-2)
+P30.explicit_bound (N : ℕ) (hN : 512 ≤ N) :
+  rexp (-2) / (8 * log ↑N) ≤ ↑(M (N + 2)) / ↑N ^ (N - 1) - rexp (-2) ∧
+    ↑(M (N + 2)) / ↑N ^ (N - 1) - rexp (-2) ≤ 14 / log ↑N
+'P30.explicit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.logarithmic_correction :
+  ∃ c C,
+    0 < c ∧
+      c ≤ C ∧
+        ∃ N₀,
+          3 ≤ N₀ ∧
+            ∀ (N : ℕ),
+              N₀ ≤ N →
+                c / log ↑N ≤ ↑(M (N + 2)) / ↑N ^ (N - 1) - rexp (-2) ∧
+                  ↑(M (N + 2)) / ↑N ^ (N - 1) - rexp (-2) ≤ C / log ↑N
+'P30.logarithmic_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.upperExpShift {t : ℝ} (ht : 0 ≤ t) (ht' : t ≤ 2) : rexp (-2 + t) ≤ rexp (-2) + t
+'P30.upperExpShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.upperComponentError {x a : ℝ} (hx : 1 < x) (ha : a ≤ √x + 6 * log 2 * x / log x) : 2 * a / x ≤ 14 / log x
+'P30.upperComponentError' depends on axioms: [propext, Classical.choice, Quot.sound]
+P30.G29.one_missing_mark {N : ℕ} {G : SimpleGraph (Fin (N + 2))} {u v : Fin (N + 2)} (hn : 512 ≤ N) (h : u ≠ v)
+  (hg : ∀ (p : Equiv.Perm (Fin (N + 2))), Preserves G p ↔ p = 1 ∨ p = Equiv.swap u v) (e : Fin N ≃ ↑(oldSet u v))
+  (hs : Nat.card (Shared G u v) = N - 1) (ht : (missingOld G e).IsAcyclic) (hd : (missingOld G e).maxDegree ≤ 3)
+  (hq : Nat.card (missingOld G e).ConnectedComponent = 2) :
+  0 < 1 - 1 / ↑N ∧ 0 < ratio G ∧ ∃ δ, 0 ≤ δ ∧ δ ≤ 12 / ↑N ∧ log (ratio G) + 2 = 4 / ↑N + log (1 - 1 / ↑N) - δ
+'P30.G29.one_missing_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Limits.gap_pos (N : ℕ) (hN : 512 ≤ N) : 0 < gap N
+'G29Limits.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Limits.gap_eventually_pos : ∀ᶠ (N : ℕ) in atTop, 0 < gap N
+'G29Limits.gap_eventually_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Limits.gap_tendsto : Tendsto gap atTop (𝓝 0)
+'G29Limits.gap_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Limits.normalized_tendsto : Tendsto (fun N => ↑(M (N + 2)) / ↑N ^ (N - 1)) atTop (𝓝 (rexp (-2)))
+'G29Limits.normalized_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Limits.exp_deriv_le_one {t : ℝ} (ht : t ∈ Icc (-2) 0) : deriv rexp t ≤ 1
+'G29Limits.exp_deriv_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Limits.slope {x : ℝ} (hx : 0 < x) : HasDerivAt (fun y => log y / √y) ((2 - log x) / (2 * x * √x)) x
+'G29Limits.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Limits.variation :
+  StrictMonoOn (fun x => log x / √x) (Ioc 0 (rexp 2)) ∧ StrictAntiOn (fun x => log x / √x) (Ici (rexp 2))
+'G29Limits.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Limits.sharp {x : ℝ} (hx : 0 < x) : log x / √x ≤ 2 / rexp 1 ∧ (log x / √x = 2 / rexp 1 ↔ x = rexp 2)
+'G29Limits.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Limits.substitution {x a : ℝ} (hx : 1 < x) (ha : a ≤ √x + 6 * log 2 * x / log x) :
+  2 * a / x ≤ 2 / √x + 12 * log 2 / log x ∧
+    2 / √x + 12 * log 2 / log x ≤ (2 + 12 * log 2) / log x ∧ (2 + 12 * log 2) / log x ≤ 14 / log x
+'G29Limits.substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+G29Limits.error_endpoints {N : ℕ} (hN : 512 ≤ N) :
+  have f := fun δ => 4 / ↑N + log (1 - 1 / ↑N) - δ;
+  0 < f 0 ∧ f (12 / ↑N) < 0
+'G29Limits.error_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
